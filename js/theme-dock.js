@@ -1,0 +1,208 @@
+/* ==========================================================================
+   5 Neumorphism 2.0 Color Schemes + Floating Right-Edge Side Tab Dock
+   Synced with 3D WebGL Hero Wave & RU/EN Portal Language
+   ========================================================================== */
+(function () {
+  window.IPV = window.IPV || {};
+
+  const STORAGE_KEY = 'ev_portal_theme_v1';
+
+  const THEMES = [
+    {
+      id: 'alabaster-crimson',
+      mode: 'light',
+      name: { ru: 'Алебастр и Кармин', en: 'Alabaster & Crimson' },
+      sub:  { ru: 'Светлая · Фирменная', en: 'Light · Signature' },
+      swatches: ['#ECE8E1', '#C61D12', '#B0863B'],
+      wave: {
+        deep:   [0.28, 0.025, 0.02],
+        core:   [0.84, 0.11,  0.065],
+        bright: [0.99, 0.24,  0.12],
+        rim:    [0.98, 0.72,  0.44],
+        rgb2d:  ['235, 58, 38', '182, 22, 14']
+      }
+    },
+    {
+      id: 'obsidian-ruby',
+      mode: 'dark',
+      name: { ru: 'Обсидиан и Рубин', en: 'Obsidian & Ruby' },
+      sub:  { ru: 'Тёмный Неоморфизм', en: 'Dark Neumorphism' },
+      swatches: ['#16161A', '#EB3B2E', '#E2B45C'],
+      wave: {
+        deep:   [0.24, 0.02, 0.025],
+        core:   [0.86, 0.12, 0.08],
+        bright: [1.00, 0.28, 0.16],
+        rim:    [0.98, 0.76, 0.46],
+        rgb2d:  ['245, 72, 56', '196, 26, 20']
+      }
+    },
+    {
+      id: 'ivory-emerald',
+      mode: 'light',
+      name: { ru: 'Кость и Изумруд', en: 'Ivory & Emerald' },
+      sub:  { ru: 'Светлая · Академия', en: 'Light · Academic' },
+      swatches: ['#E9EDE9', '#126B4E', '#A67C2E'],
+      wave: {
+        deep:   [0.03, 0.16, 0.11],
+        core:   [0.08, 0.46, 0.33],
+        bright: [0.16, 0.68, 0.48],
+        rim:    [0.88, 0.80, 0.48],
+        rgb2d:  ['32, 152, 110', '16, 98, 70']
+      }
+    },
+    {
+      id: 'mist-sapphire',
+      mode: 'light',
+      name: { ru: 'Туман и Сапфир', en: 'Mist & Sapphire' },
+      sub:  { ru: 'Светлая · Дипломатия', en: 'Light · Diplomatic' },
+      swatches: ['#E6EBF2', '#1B4D8E', '#8F6A24'],
+      wave: {
+        deep:   [0.04, 0.10, 0.24],
+        core:   [0.11, 0.31, 0.58],
+        bright: [0.22, 0.48, 0.84],
+        rim:    [0.86, 0.82, 0.64],
+        rgb2d:  ['48, 118, 206', '24, 72, 138']
+      }
+    },
+    {
+      id: 'graphite-gold',
+      mode: 'dark',
+      name: { ru: 'Графит и Шампань', en: 'Graphite & Gold' },
+      sub:  { ru: 'Тёмный · Премиум', en: 'Dark · Executive' },
+      swatches: ['#151820', '#D4A449', '#F5F1E8'],
+      wave: {
+        deep:   [0.22, 0.14, 0.04],
+        core:   [0.72, 0.52, 0.18],
+        bright: [0.95, 0.76, 0.36],
+        rim:    [1.00, 0.94, 0.78],
+        rgb2d:  ['232, 186, 94', '174, 128, 44']
+      }
+    }
+  ];
+
+  let currentId = 'alabaster-crimson';
+  let isOpen = false;
+
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved && THEMES.some(t => t.id === saved)) {
+      currentId = saved;
+    }
+  } catch (e) {}
+
+  function getActiveTheme() {
+    return THEMES.find(t => t.id === currentId) || THEMES[0];
+  }
+
+  function applyTheme(id, persist = true) {
+    const theme = THEMES.find(t => t.id === id) || THEMES[0];
+    currentId = theme.id;
+    document.documentElement.setAttribute('data-theme', theme.id);
+    document.documentElement.setAttribute('data-theme-mode', theme.mode);
+    if (persist) {
+      try { localStorage.setItem(STORAGE_KEY, theme.id); } catch (e) {}
+    }
+    renderDock();
+  }
+
+  window.IPV.getWavePalette = function () {
+    return getActiveTheme().wave;
+  };
+
+  window.IPV.setTheme = applyTheme;
+
+  function renderDock() {
+    let dock = document.getElementById('theme-dock');
+    if (!dock) {
+      dock = document.createElement('aside');
+      dock.id = 'theme-dock';
+      dock.className = 'theme-dock';
+      dock.setAttribute('aria-label', 'Выбор цветовой схемы');
+      document.body.appendChild(dock);
+    }
+
+    const lang = (window.IPV.state && window.IPV.state.lang === 'en') ? 'en' : 'ru';
+    const active = getActiveTheme();
+
+    dock.classList.toggle('is-open', isOpen);
+    dock.innerHTML = `
+      <button type="button" class="theme-dock__tab" data-theme-toggle aria-expanded="${isOpen ? 'true' : 'false'}" title="${lang === 'ru' ? 'Цветовые схемы портала' : 'Portal color schemes'}">
+        <span class="theme-dock__dots" aria-hidden="true">
+          <span class="theme-dock__dot" style="background:${active.swatches[1]}"></span>
+          <span class="theme-dock__dot" style="background:${active.swatches[2]}"></span>
+          <span class="theme-dock__dot" style="background:${active.swatches[0]}"></span>
+        </span>
+        <span class="theme-dock__label">${lang === 'ru' ? 'Палитра' : 'Themes'}</span>
+      </button>
+
+      <div class="theme-dock__panel" role="dialog" aria-label="${lang === 'ru' ? 'Цветовые схемы' : 'Color schemes'}">
+        <div class="theme-dock__head">
+          <span class="theme-dock__title">${lang === 'ru' ? '5 цветовых схем' : '5 Color Schemes'}</span>
+          <button type="button" class="theme-dock__close" data-theme-close aria-label="${lang === 'ru' ? 'Закрыть' : 'Close'}">×</button>
+        </div>
+        <div class="theme-dock__list">
+          ${THEMES.map(t => `
+            <button type="button" class="theme-option ${t.id === currentId ? 'is-active' : ''}" data-theme-pick="${t.id}">
+              <div class="theme-option__left">
+                <div class="theme-option__swatches" aria-hidden="true">
+                  <span class="theme-option__swatch" style="background:${t.swatches[0]}"></span>
+                  <span class="theme-option__swatch" style="background:${t.swatches[1]}"></span>
+                  <span class="theme-option__swatch" style="background:${t.swatches[2]}"></span>
+                </div>
+                <div>
+                  <div class="theme-option__name">${t.name[lang]}</div>
+                  <div class="theme-option__sub">${t.sub[lang]}</div>
+                </div>
+              </div>
+              <span class="theme-option__check" aria-hidden="true">✓</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  document.addEventListener('click', (e) => {
+    const toggleBtn = e.target.closest('[data-theme-toggle]');
+    if (toggleBtn) {
+      isOpen = !isOpen;
+      renderDock();
+      return;
+    }
+
+    const closeBtn = e.target.closest('[data-theme-close]');
+    if (closeBtn) {
+      isOpen = false;
+      renderDock();
+      return;
+    }
+
+    const pickBtn = e.target.closest('[data-theme-pick]');
+    if (pickBtn) {
+      applyTheme(pickBtn.getAttribute('data-theme-pick'), true);
+      return;
+    }
+
+    // Re-sync dock language when user clicks RU/EN toggle
+    if (e.target.closest('[data-action="set-lang"]')) {
+      setTimeout(renderDock, 0);
+      return;
+    }
+
+    // Close dock when clicking outside
+    if (isOpen && !e.target.closest('#theme-dock')) {
+      isOpen = false;
+      renderDock();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen) {
+      isOpen = false;
+      renderDock();
+    }
+  });
+
+  // Apply saved theme immediately before paint
+  applyTheme(currentId, false);
+})();

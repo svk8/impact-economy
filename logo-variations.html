@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>20 вариаций логотипов (Серии A и B) — АНО «Экономика влияния»</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-ev.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    :root {
+      --bg: #F5EFE6;
+      --paper: #FBF8F3;
+      --surface: #FFFFFF;
+      --ink: #141416;
+      --muted: #6E675F;
+      --border: #E2D9CB;
+      --border-strong: #C9BFA9;
+      --crimson: #C61D12;
+      --crimson-bright: #DE281B;
+      --crimson-dark: #8C1109;
+      --gold: #B0863B;
+      --font-serif: 'Lora', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Live Header Preview */
+    .preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 248, 243, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      transition: background 200ms, color 200ms;
+    }
+    .preview-bar.is-dark {
+      background: rgba(16, 15, 16, 0.97);
+      border-bottom-color: rgba(255,255,255,0.12);
+      color: #F7F1E8;
+    }
+    .preview-bar__inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .live-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .live-brand__mark {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .live-brand__name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.02rem;
+      line-height: 1.15;
+    }
+    .live-brand__sub {
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.65;
+      margin-top: 2px;
+    }
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 160ms;
+    }
+    .pill-btn:hover { border-color: var(--ink); }
+    .pill-btn--primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .preview-bar.is-dark .pill-btn {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.22);
+      color: #FFFFFF;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 34px 24px 72px;
+    }
+    .intro {
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .intro p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      max-width: 740px;
+      font-size: 0.95rem;
+    }
+
+    .series-tabs {
+      display: inline-flex;
+      background: #E8DFD0;
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+    .series-tab {
+      border: none;
+      background: transparent;
+      color: #4E4841;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 160ms;
+    }
+    .series-tab.is-active {
+      background: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(20, 18, 16, 0.22);
+    }
+
+    .section-divider {
+      grid-column: 1 / -1;
+      padding: 10px 0 2px;
+      border-bottom: 1.5px solid var(--border-strong);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-divider h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--ink);
+    }
+    .section-divider span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--crimson);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* 2-Column Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .logo-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 10px rgba(20, 18, 16, 0.05);
+      transition: transform 200ms, box-shadow 200ms, border-color 200ms;
+    }
+    .logo-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(20, 18, 16, 0.09);
+    }
+    .logo-card.is-picked {
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 3px rgba(198, 29, 18, 0.16), 0 12px 26px rgba(20, 18, 16, 0.09);
+    }
+
+    .logo-card__head {
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid #EFE9DF;
+    }
+    .logo-card__code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: #F4EDE2;
+      color: var(--crimson);
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+    .logo-card__title {
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+    }
+    .logo-card__desc {
+      margin: 5px 0 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* Presentation Stage */
+    .logo-stage {
+      padding: 32px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 164px;
+      transition: background 220ms;
+    }
+    .logo-stage--light {
+      background: #F7F1E7;
+    }
+    .logo-stage--dark {
+      background: #141416;
+      color: #F7F1E8;
+    }
+
+    .lockup {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .lockup__mark {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+    }
+    .lockup__ano {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--crimson);
+      margin-bottom: 2px;
+    }
+    .logo-stage--dark .lockup__ano {
+      color: #F4938A;
+    }
+    .lockup__title {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .lockup__sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.62;
+      margin-top: 4px;
+    }
+
+    /* Card Footer */
+    .logo-card__foot {
+      padding: 12px 20px;
+      background: var(--paper);
+      border-top: 1px solid #EFE9DF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .size-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .size-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .favicon-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #141416;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+    }
+    .favicon-box--light {
+      background: #F7F1E7;
+      border: 1px solid var(--border-strong);
+    }
+    .try-btn {
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      padding: 6px 13px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 150ms;
+    }
+    .try-btn:hover, .logo-card.is-picked .try-btn {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 860px) {
+      .gallery { grid-template-columns: 1fr; }
+      .lockup__mark { width: 58px; height: 58px; }
+      .lockup__title { font-size: 1.08rem; }
+      h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="preview-bar" id="preview-bar">
+    <div class="preview-bar__inner">
+      <div class="live-brand">
+        <div class="live-brand__mark" id="live-mark"></div>
+        <div>
+          <div class="live-brand__name">АНО «Экономика влияния»</div>
+          <div class="live-brand__sub">Образование · Наука · Сообщество</div>
+        </div>
+      </div>
+      <div class="preview-controls">
+        <span style="font-size:12px; opacity:0.78;" id="live-label">Примерка: A1</span>
+        <button type="button" class="pill-btn" id="toggle-theme-btn">Тёмный фон карточек</button>
+        <a href="index.html" class="pill-btn pill-btn--primary">← На портал</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="intro">
+      <div class="eyebrow">Развитие двух выбранных знаков · 20 векторных вариаций</div>
+      <h1>Серия A (Дирижёр и волны) + Серия B (Лента бесконечности)</h1>
+      <p>По 10 продуманных вариаций на основе каждого из ваших двух знаков — в фирменной палитре портала (тёплый кремовый, угольно-чёрный и алый) с проверкой на светлом/тёмном фоне, в шапке и в размере фавикона.</p>
+    </div>
+
+    <div class="series-tabs" role="tablist">
+      <button type="button" class="series-tab is-active" data-series="all">Все 20 (Серия A + Серия B)</button>
+      <button type="button" class="series-tab" data-series="A">Серия A: Дирижёр и волны (A1–A10)</button>
+      <button type="button" class="series-tab" data-series="B">Серия B: Лента бесконечности (B1–B10)</button>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+  </main>
+
+  <script>
+    const SERIES_A = [
+      {
+        code: 'A1', series: 'A',
+        name: 'Чистый дирижёрский импульс',
+        desc: 'Очищенная версия референса без «флажков» и эффекта зонтика: стройная палочка и три плотные градиентные алые дуги-ленты.',
+        svg: (d) => {
+          const b = d ? '#F7F1E8' : '#141416';
+          const r = d ? '#E23325' : '#C61D12';
+          const rd = d ? '#9E170E' : '#8A1008';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <path d="M13 24 A31 31 0 0 1 60 32" stroke="${r}" stroke-width="6.5" stroke-linecap="butt"/>
+            <path d="M13 24 A31 31 0 0 1 25 14.5" stroke="${rd}" stroke-width="6.5" opacity="0.5"/>
+            <path d="M20 33 A22 22 0 0 1 53 38" stroke="${r}" stroke-width="5.5"/>
+            <path d="M27 41 A13 13 0 0 1 46 44" stroke="${r}" stroke-width="4.5"/>
+            <path d="M25.5 62 L35 37.5" stroke="${b}" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M24 63.5 L27.6 54.5" stroke="${b}" stroke-width="5.2" stroke-linecap="round"/>
+          </svg>`;
+        }
+      },
+      {
+        code: 'A2', series: 'A',
+        name: 'Плиссированные дуги (С фактурой ленты)',
+        desc: 'Три алые дуги получают фирменное тонкое продольное рифление (плиссировку), как на обложке учебника.',
+        svg: (d) => {
+          const b = d ? '#F7F1E8' : '#141416';
+          const r = d ? '#E02D20' : '#C61D12';
+          const l = d ? '#141416' : '#F7F1E7';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <path d="M12 27 A32 32 0 0 1 61 33" stroke="${r}" stroke-width="7.2"/>
+            <path d="M12.5 25.5 A33.5 33.5 0 0 1 61 31.5" stroke="${l}" stroke-width="0.9" opacity="0.75"/>
+            <path d="M13.5 28.5 A30.5 30.5 0 0 1 60.5 34.5" stroke="${l}" stroke-width="0.9" opacity="0.55"/>
+            <path d="M20 35 A22 22 0 0 1 53 39" stroke="${r}" stroke-width="6"/>
+            <path d="M20.5 35 A22 22 0 0 1 52.8 39" stroke="${l}" stroke-width="0.9" opacity="0.65"/>
+            <path d="M28 42 A12.5 12.5 0 0 1 46 44.5" stroke="${r}" stroke-width="4.6"/>
+            <path d="M27 63 L36 39" stroke="${b}" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M25.5 64 L29 55" stroke="${b}" stroke-width="5" stroke-linecap="round"/>
+          </svg>`;
+        }
+      },
+      {
+        code: 'A3', series: 'A',
+        name: 'Диагональный взмах вправо',
+        desc: 'Дирижёрский вектор направлен на 45° вверх-вправо — запускает 4 расширяющиеся волны в сторону роста и масштаба.',
+        svg: (d) => {
+          const b = d ? '#F7F1E8' : '#141416';
+          const r = d ? '#E23325' : '#C61D12';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <path d="M28 11 A38 38 0 0 1 61 44" stroke="${r}" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+            <path d="M26 19 A30 30 0 0 1 53 46" stroke="${r}" stroke-width="4.2" stroke-linecap="round" opacity="0.7"/>
+            <path d="M24 27 A22 22 0 0 1 45 48" stroke="${r}" stroke-width="5.2" stroke-linecap="round" opacity="0.9"/>
+            <path d="M23 35 A13.5 13.5 0 0 1 37 49" stroke="${r}" stroke-width="5.6" stroke-linecap="round"/>
+            <line x1="12" y1="60" x2="29" y2="43" stroke="${b}" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="11" y1="61" x2="18" y2="54" stroke="${b}" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="30" cy="42" r="2.6" fill="${b}"/>
+          </svg>`;
+        }
+      },
+      {
+        code: 'A4', series: 'A',
+        name: 'Швейцарский минимализм',
+        desc: 'Предельно лаконичная векторная версия: идеальные концентрические дуги с затухающей толщиной для шапки и фавикона.',
+        svg: (d) => {
+          const b = d ? '#F7F1E8' : '#141416';
+          const r = d ? '#E23325' : '#C61D12';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <path d="M12 31 A26 26 0 0 1 60 31" stroke="${r}" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+            <path d="M18 35 A19 19 0 0 1 54 35" stroke="${r}" stroke-width="3.6" stroke-linecap="round" opacity="0.78"/>
+            <path d="M24.5 39.5 A12 12 0 0 1 47.5 39.5" stroke="${r}" stroke-width="5" stroke-linecap="round"/>
+            <line x1="36" y1="62" x2="36" y2="41" stroke="${b}" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="36" y1="62" x2="36" y2="53" stroke="${b}" stroke-width="5.6" stroke-linecap="round"/>
+            <circle cx="36" cy="39.5" r="2.5" fill="${b}"/>
+          </svg>`;
+        }
+      },
+      {
+        code: 'A5', series: 'A',
+        name: 'Алый + Академическое золото',
+        desc: 'Чередование алых и приглушённо-золотых волн резонанса — подчёркивает союз АНО, МГИМО и вузов-партнёров.',
+        svg: (d) => {
+          const b = d ? '#F7F1E8' : '#141416';
+          const r = d ? '#E23325' : '#C61D12';
+          const g = d ? '#E2BC70' : '#B0863B';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <path d="M11 29 A30 30 0 0 1 61 29" stroke="${g}" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M18 34 A22 22 0 0 1 54 34" stroke="${r}" stroke-width="5.2" stroke-linecap="round"/>
+            <path d="M25 39 A14 14 0 0 1 47 39" stroke="${g}" stroke-width="4.2" stroke-linecap="round"/>
+            <line x1="28" y1="62" x2="36" y2="40" stroke="${b}" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="27" y1="63" x2="30" y2="55" stroke="${b}" stroke-width="5.2" stroke-linecap="round"/>
+            <circle cx="36" cy="39" r="3.2" fill="${r}"/>
+          </svg>`;
+        }
+      },
+      {
+        code: 'A6', series: 'A',
+        name: 'Пять струн симфонии',
+        desc: 'Тонкий оркестровый веер из 5 алых резонансных дуг — лёгкость, музыкальность и академическая утончённость.',
+        svg: (d) => {
+          const b = d ? '#F7F1E8' : '#141416';
+          const r = d ? '#E63B2E' : '#C61D12';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <path d="M10 30 A31 31 0 0 1 62 30" stroke="${r}" stroke-width="1.6" stroke-linecap="round" opacity="0.32"/>
+            <path d="M14.5 33.5 A26 26 0 0 1 57.5 33.5" stroke="${r}" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+            <path d="M19 37 A21 21 0 0 1 53 37" stroke="${r}" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+            <path d="M23.5 40.5 A16 16 0 0 1 48.5 40.5" stroke="${r}" stroke-width="3.1" stroke-linecap="round" opacity="0.88"/>
+            <path d="M28 44 A11 11 0 0 1 44 44" stroke="${r}" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M28 63 L36 42" stroke="${b}" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M27.2 63.5 L30.2 55.5" stroke="${b}" stroke-width="4.8" stroke-linecap="round"/>
+          </svg>`;
+        }
+      },
+      {
+        code: 'A7', series: 'A',
+        name: 'Ступенчатый каскад лент',
+        desc: 'Сохраняет ритм сегментированных лент из вашего эскиза, но выстраивает их в чёткую восходящую архитектурную диагональ.',
+        svg: (d) => {
+          const b = d ? '#F7F1E8' : '#141416';
+          const r = d ? '#E23325' : '#C61D12';
+          const rd = d ? '#A5180E' : '#8E1109';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <path d="M14 25 A28 28 0 0 1 39 11" stroke="${rd}" stroke-width="7"/>
+            <path d="M35 12 A28 28 0 0 1 61 28" stroke="${r}" stroke-width="7"/>
+            <path d="M20 34 A20 20 0 0 1 41 22" stroke="${rd}" stroke-width="6"/>
+            <path d="M38 23 A20 20 0 0 1 56 36" stroke="${r}" stroke-width="6"/>
+            <path d="M26 42 A12 12 0 0 1 49 43" stroke="${r}" stroke-width="5"/>
+            <path d="M25 63 L35.5 39" stroke="${b}" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M24 64 L27.5 55.5" stroke="${b}" stroke-width="5.2" stroke-linecap="round"/>
+          </svg>`;
+        }
+      },
+      {
+        code: 'A8', series: 'A',
+        name: 'Орбитальный охват (270°)',
+        desc: 'Палочка касается центра и запускает почти замкнутые круговые волны — максимальная наглядность охвата во все стороны.',
+        svg: (d) => {
+          const b = d ? '#F7F1E8' : '#141416';
+          const r = d ? '#E23325' : '#C61D12';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <path d="M18 52 A25 25 0 1 1 56 49" stroke="${r}" stroke-width="2.4" stroke-linecap="round" opacity="0.45"/>
+            <path d="M23 47 A18 18 0 1 1 51 45" stroke="${r}" stroke-width="3.8" stroke-linecap="round" opacity="0.78"/>
+            <path d="M28 42 A11 11 0 1 1 45 41" stroke="${r}" stroke-width="4.8" stroke-linecap="round"/>
+            <line x1="21" y1="62" x2="36" y2="35" stroke="${b}" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="20" y1="63" x2="25.5" y2="53.5" stroke="${b}" stroke-width="5.2" stroke-linecap="round"/>
+            <circle cx="36.5" cy="34" r="3" fill="${b}"/>
+          </svg>`;
+        }
+      },
+      {
+        code: 'A9', series: 'A',
+        name: 'Обсидиановая печать (Значок-монолит)',
+        desc: 'Упакован в строгий чёрный квадрат со скруглением — готовая иконка для шапки портала, соцсетей и мобильного приложения.',
+        svg: (d) => {
+          const box = d ? '#262426' : '#141416';
+          const r = '#E02D20';
+          const iv = '#F7F1E8';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <rect x="6" y="6" width="60" height="60" rx="14" fill="${box}" stroke="${d ? 'rgba(255,255,255,0.16)' : 'none'}"/>
+            <path d="M17 30 A22 22 0 0 1 55 30" stroke="${r}" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+            <path d="M22.5 34.5 A15.5 15.5 0 0 1 49.5 34.5" stroke="${r}" stroke-width="4.4" stroke-linecap="round" opacity="0.85"/>
+            <path d="M28 39 A9.5 9.5 0 0 1 44 39" stroke="${r}" stroke-width="5" stroke-linecap="round"/>
+            <line x1="30" y1="57" x2="36.5" y2="38.5" stroke="${iv}" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="29.5" y1="57.5" x2="32" y2="50.5" stroke="${iv}" stroke-width="4.8" stroke-linecap="round"/>
+          </svg>`;
+        }
+      },
+      {
+        code: 'A10', series: 'A',
+        name: 'Шёлковый взлёт (Волны-ленты)',
+        desc: 'С кончика дирижёрской палочки срываются три гибкие S-образные алые ленты в движении — самый живой и художественный вариант.',
+        svg: (d) => {
+          const b = d ? '#F7F1E8' : '#141416';
+          const r = d ? '#E23325' : '#C61D12';
+          const rd = d ? '#9E170E' : '#8E1109';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <path d="M29 36 C33 22, 46 14, 62 14" stroke="${r}" stroke-width="5" stroke-linecap="round"/>
+            <path d="M31 40 C38 29, 49 24, 63 26" stroke="${rd}" stroke-width="4.2" stroke-linecap="round" opacity="0.85"/>
+            <path d="M32 44 C41 37, 51 36, 61 40" stroke="${r}" stroke-width="3.2" stroke-linecap="round" opacity="0.65"/>
+            <line x1="12" y1="60" x2="29" y2="38" stroke="${b}" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="11" y1="61" x2="17" y2="53.5" stroke="${b}" stroke-width="5.4" stroke-linecap="round"/>
+            <circle cx="29.5" cy="37.5" r="2.8" fill="${b}"/>
+          </svg>`;
+        }
+      }
+    ];
+
+    const SERIES_B = [
+      {
+        code: 'B1', series: 'B',
+        name: 'Восходящая лента бесконечности (Вектор)',
+        desc: 'Точная векторная версия вашего второго знака с фирменным диагональным наклоном вверх, тенью перехлёста и тонким рифлением.',
+        svg: (d) => {
+          const r = d ? '#DF2B1D' : '#C61D12';
+          const rd = d ? '#94130B' : '#820E07';
+          const l = d ? '#141416' : '#F7F1E7';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <g transform="rotate(-18 36 36)">
+              <path d="M36 36 C26 20, 10 22, 10 36 C10 50, 26 52, 36 36" stroke="${rd}" stroke-width="9.5" stroke-linecap="round"/>
+              <path d="M36 36 C46 20, 62 22, 62 36 C62 50, 46 52, 36 36" stroke="${r}" stroke-width="9.5" stroke-linecap="round"/>
+              <path d="M28 45 C32 41, 40 31, 44 27" stroke="${r}" stroke-width="10.5" stroke-linecap="round"/>
+              <path d="M36 36 C26 20, 10 22, 10 36 C10 50, 26 52, 36 36 C46 20, 62 22, 62 36 C62 50, 46 52, 36 36" stroke="${l}" stroke-width="0.9" opacity="0.6"/>
+              <path d="M36 36 C26 23, 13 24.5, 13 36 C13 47.5, 26 49, 36 36 C46 23, 59 24.5, 59 36 C59 47.5, 46 49, 36 36" stroke="${l}" stroke-width="0.8" opacity="0.45"/>
+            </g>
+          </svg>`;
+        }
+      },
+      {
+        code: 'B2', series: 'B',
+        name: 'Растущая бесконечность (Эффект SROI)',
+        desc: 'Левая петля компактна (исходный вклад), а правая заметно шире и выше — визуализация кратного умножения эффекта влияния.',
+        svg: (d) => {
+          const r = d ? '#E23325' : '#C61D12';
+          const rd = d ? '#94130B' : '#850F08';
+          const l = d ? '#141416' : '#F7F1E7';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <path d="M30 41 C23 30, 10 32, 10 43 C10 54, 23 55, 30 41" stroke="${rd}" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M30 41 C40 20, 62 15, 62 32 C62 49, 42 52, 30 41" stroke="${r}" stroke-width="9.5" stroke-linecap="round"/>
+            <path d="M23 48 C28 44, 34 33, 41 26" stroke="${r}" stroke-width="9.5" stroke-linecap="round"/>
+            <path d="M30 41 C40 20, 62 15, 62 32 C62 49, 42 52, 30 41" stroke="${l}" stroke-width="0.9" opacity="0.65"/>
+          </svg>`;
+        }
+      },
+      {
+        code: 'B3', series: 'B',
+        name: 'Горизонтальный баланс (Институциональный)',
+        desc: 'Строгая горизонтальная лента бесконечности с глубокой тенью перекрестия — спокойный, академичный и уравновешенный знак.',
+        svg: (d) => {
+          const r = d ? '#E02D20' : '#C61D12';
+          const rd = d ? '#8E1109' : '#7D0D06';
+          const l = d ? '#141416' : '#F7F1E7';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <path d="M36 36 C26 19, 9 20, 9 36 C9 52, 26 53, 36 36" stroke="${rd}" stroke-width="9" stroke-linecap="round"/>
+            <path d="M36 36 C46 19, 63 20, 63 36 C63 52, 46 53, 36 36" stroke="${r}" stroke-width="9" stroke-linecap="round"/>
+            <path d="M28 45 L44 27" stroke="${r}" stroke-width="9.5" stroke-linecap="round"/>
+            <path d="M36 36 C26 19, 9 20, 9 36 C9 52, 26 53, 36 36 C46 19, 63 20, 63 36 C63 52, 46 53, 36 36" stroke="${l}" stroke-width="1" opacity="0.65"/>
+          </svg>`;
+        }
+      },
+      {
+        code: 'B4', series: 'B',
+        name: 'Чёрно-алое сплетение (Альянс)',
+        desc: 'Левая петля в угольно-чёрном (АНО / бизнес), правая в рифлёном алом (вузы / общество) — знак неразрывного партнёрства.',
+        svg: (d) => {
+          const b = d ? '#F7F1E8' : '#141416';
+          const r = d ? '#E23325' : '#C61D12';
+          const l = d ? '#141416' : '#F7F1E7';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <g transform="rotate(-14 36 36)">
+              <path d="M36 36 C26 20, 10 22, 10 36 C10 50, 26 52, 36 36" stroke="${b}" stroke-width="9.5" stroke-linecap="round"/>
+              <path d="M36 36 C46 20, 62 22, 62 36 C62 50, 46 52, 36 36" stroke="${r}" stroke-width="9.5" stroke-linecap="round"/>
+              <path d="M30 43 C34 39, 39 32, 43 28" stroke="${r}" stroke-width="10" stroke-linecap="round"/>
+              <path d="M36 36 C46 20, 62 22, 62 36 C62 50, 46 52, 36 36" stroke="${l}" stroke-width="0.95" opacity="0.65"/>
+            </g>
+          </svg>`;
+        }
+      },
+      {
+        code: 'B5', series: 'B',
+        name: 'Разомкнутый поток (Выход влияния вовне)',
+        desc: 'Петля бесконечности не замыкается на себе — правый край расправляется в восходящую волну распространения.',
+        svg: (d) => {
+          const r = d ? '#E23325' : '#C61D12';
+          const rd = d ? '#94130B' : '#850F08';
+          const l = d ? '#141416' : '#F7F1E7';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <path d="M34 40 C24 24, 9 27, 9 41 C9 55, 25 56, 35 40 C43 26, 52 17, 63 17" stroke="${r}" stroke-width="8.8" stroke-linecap="round"/>
+            <path d="M34 40 C42 52, 54 53, 62 44" stroke="${rd}" stroke-width="5.2" stroke-linecap="round" opacity="0.72"/>
+            <path d="M34 40 C24 24, 9 27, 9 41 C9 55, 25 56, 35 40 C43 26, 52 17, 63 17" stroke="${l}" stroke-width="0.95" opacity="0.65"/>
+            <circle cx="63" cy="17" r="3" fill="${d ? '#F7F1E8' : '#141416'}"/>
+          </svg>`;
+        }
+      },
+      {
+        code: 'B6', series: 'B',
+        name: 'Шёлковые параллельные нити',
+        desc: 'Воздушная ювелирная интерпретация: 4 тонкие параллельные алые нити сплетаются в бесконечность — максимум элегантности.',
+        svg: (d) => {
+          const r = d ? '#E83B2E' : '#C61D12';
+          const rd = d ? '#B82117' : '#8C1109';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <g transform="rotate(-16 36 36)">
+              <path d="M36 36 C26 17, 8 19, 8 36 C8 53, 26 55, 36 36 C46 17, 64 19, 64 36 C64 53, 46 55, 36 36 Z" stroke="${r}" stroke-width="1.6"/>
+              <path d="M36 36 C26 20.5, 11.5 22, 11.5 36 C11.5 50, 26 51.5, 36 36 C46 20.5, 60.5 22, 60.5 36 C60.5 50, 46 51.5, 36 36 Z" stroke="${rd}" stroke-width="1.6"/>
+              <path d="M36 36 C26 24, 15 25.5, 15 36 C15 46.5, 26 48, 36 36 C46 24, 57 25.5, 57 36 C57 46.5, 46 48, 36 36 Z" stroke="${r}" stroke-width="1.6"/>
+              <path d="M36 36 C26 27.5, 18.5 28.5, 18.5 36 C18.5 43.5, 26 44.5, 36 36 C46 27.5, 53.5 28.5, 53.5 36 C53.5 43.5, 46 44.5, 36 36 Z" stroke="${rd}" stroke-width="1.4" opacity="0.75"/>
+            </g>
+          </svg>`;
+        }
+      },
+      {
+        code: 'B7', series: 'B',
+        name: 'Два фокуса (Идея → Эффект)',
+        desc: 'Внутри левой петли — чёрная точка идеи, внутри верхней правой — золотая точка измеримого импакта.',
+        svg: (d) => {
+          const b = d ? '#F7F1E8' : '#141416';
+          const r = d ? '#E23325' : '#C61D12';
+          const g = d ? '#E5BE70' : '#B0863B';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <g transform="rotate(-18 36 36)">
+              <path d="M36 36 C26 20, 10 22, 10 36 C10 50, 26 52, 36 36 C46 20, 62 22, 62 36 C62 50, 46 52, 36 36 Z" stroke="${r}" stroke-width="6.8" stroke-linecap="round"/>
+              <circle cx="21" cy="36" r="4.2" fill="${b}"/>
+              <circle cx="51" cy="36" r="4.8" fill="${g}"/>
+            </g>
+          </svg>`;
+        }
+      },
+      {
+        code: 'B8', series: 'B',
+        name: 'Гранёная геометрия (Конструктивизм)',
+        desc: 'Бесконечность, сложенная из чётких алых и рубиновых ромбовидных граней — современный архитектурный Think Tank.',
+        svg: (d) => {
+          const r = d ? '#E23325' : '#C61D12';
+          const rd = d ? '#98150C' : '#850E07';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <g transform="rotate(-14 36 36)">
+              <polygon points="8,36 22,20 36,36 22,52" stroke="${rd}" stroke-width="7.5" stroke-linejoin="round"/>
+              <polygon points="36,36 50,20 64,36 50,52" stroke="${r}" stroke-width="7.5" stroke-linejoin="round"/>
+              <line x1="29" y1="44" x2="43" y2="28" stroke="${r}" stroke-width="8.5" stroke-linecap="round"/>
+            </g>
+          </svg>`;
+        }
+      },
+      {
+        code: 'B9', series: 'B',
+        name: 'Лента в обсидиановой печати',
+        desc: 'Плиссированная алая бесконечность на глубоком угольном щите — мгновенно считывается как иконка сайта и фавикон.',
+        svg: (d) => {
+          const box = d ? '#262426' : '#141416';
+          const r = '#E02D20';
+          const rd = '#9A160D';
+          const l = '#F7F1E8';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <rect x="6" y="6" width="60" height="60" rx="14" fill="${box}" stroke="${d ? 'rgba(255,255,255,0.16)' : 'none'}"/>
+            <g transform="rotate(-18 36 36)">
+              <path d="M36 36 C28 24, 16 25, 16 36 C16 47, 28 48, 36 36" stroke="${rd}" stroke-width="7.2" stroke-linecap="round"/>
+              <path d="M36 36 C44 24, 56 25, 56 36 C56 47, 44 48, 36 36" stroke="${r}" stroke-width="7.2" stroke-linecap="round"/>
+              <path d="M30 43 L42 29" stroke="${r}" stroke-width="7.8" stroke-linecap="round"/>
+              <path d="M36 36 C28 24, 16 25, 16 36 C16 47, 28 48, 36 36 C44 24, 56 25, 56 36 C56 47, 44 48, 36 36" stroke="${l}" stroke-width="0.85" opacity="0.65"/>
+            </g>
+          </svg>`;
+        }
+      },
+      {
+        code: 'B10', series: 'B',
+        name: 'Гибрид A + B: Импульс → Бесконечная волна',
+        desc: 'Объединяет оба ваших логотипа: лента бесконечности излучает наружу тонкие алые волны резонанса от чёрного импульса.',
+        svg: (d) => {
+          const b = d ? '#F7F1E8' : '#141416';
+          const r = d ? '#E23325' : '#C61D12';
+          const rd = d ? '#98150C' : '#850E07';
+          return `<svg viewBox="0 0 72 72" fill="none">
+            <path d="M48 11 A22 22 0 0 1 65 30" stroke="${r}" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+            <path d="M44 16 A16 16 0 0 1 59 31" stroke="${r}" stroke-width="2.6" stroke-linecap="round" opacity="0.75"/>
+            <g transform="rotate(-18 33 40)">
+              <path d="M33 40 C24 27, 11 28, 11 40 C11 52, 24 53, 33 40" stroke="${rd}" stroke-width="7.6" stroke-linecap="round"/>
+              <path d="M33 40 C42 27, 55 28, 55 40 C55 52, 42 53, 33 40" stroke="${r}" stroke-width="7.6" stroke-linecap="round"/>
+              <path d="M27 47 L39 33" stroke="${r}" stroke-width="8" stroke-linecap="round"/>
+            </g>
+            <circle cx="15" cy="52" r="3.4" fill="${b}"/>
+          </svg>`;
+        }
+      }
+    ];
+
+    const ALL = [...SERIES_A, ...SERIES_B];
+    let activeSeries = 'all';
+    let darkMode = false;
+    let pickedCode = 'A2';
+
+    function cardHtml(item) {
+      return `
+        <article class="logo-card ${item.code === pickedCode ? 'is-picked' : ''}">
+          <div class="logo-card__head">
+            <div class="logo-card__title">
+              <span class="logo-card__code">${item.code}</span>
+              ${item.name}
+            </div>
+            <p class="logo-card__desc">${item.desc}</p>
+          </div>
+
+          <div class="logo-stage ${darkMode ? 'logo-stage--dark' : 'logo-stage--light'}">
+            <div class="lockup">
+              <div class="lockup__mark">${item.svg(darkMode)}</div>
+              <div>
+                <div class="lockup__ano">АНО</div>
+                <div class="lockup__title">ЭКОНОМИКА ВЛИЯНИЯ</div>
+                <div class="lockup__sub">Образование · Наука · Сообщество</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="logo-card__foot">
+            <div class="size-strip">
+              <span class="size-chip">
+                <span class="favicon-box favicon-box--light">${item.svg(false)}</span>
+                <span>Светлый</span>
+              </span>
+              <span class="size-chip">
+                <span class="favicon-box">${item.svg(true)}</span>
+                <span>Тёмный / Favicon</span>
+              </span>
+            </div>
+            <button type="button" class="try-btn" data-pick="${item.code}">
+              ${item.code === pickedCode ? '✓ В шапке сверху' : 'Примерить в шапке'}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      const picked = ALL.find(i => i.code === pickedCode) || ALL[0];
+      const bar = document.getElementById('preview-bar');
+      bar.classList.toggle('is-dark', darkMode);
+      document.getElementById('live-mark').innerHTML = picked.svg(darkMode);
+      document.getElementById('live-label').textContent = `Примерка: ${picked.code} — «${picked.name}»`;
+      document.getElementById('toggle-theme-btn').textContent = darkMode ? 'Светлый фон карточек' : 'Тёмный фон карточек';
+
+      document.querySelectorAll('[data-series]').forEach(b => {
+        b.classList.toggle('is-active', b.getAttribute('data-series') === activeSeries);
+      });
+
+      let html = '';
+      if (activeSeries === 'all' || activeSeries === 'A') {
+        html += `<div class="section-divider"><h2>Серия A — Дирижёрский импульс и расходящиеся волны</h2><span>10 вариантов · A1–A10</span></div>`;
+        html += SERIES_A.map(cardHtml).join('');
+      }
+      if (activeSeries === 'all' || activeSeries === 'B') {
+        html += `<div class="section-divider" style="margin-top:${activeSeries === 'all' ? '14px' : '0'};"><h2>Серия B — Плиссированная алая лента бесконечности</h2><span>10 вариантов · B1–B10</span></div>`;
+        html += SERIES_B.map(cardHtml).join('');
+      }
+      document.getElementById('gallery').innerHTML = html;
+    }
+
+    document.addEventListener('click', (e) => {
+      const ser = e.target.closest('[data-series]');
+      if (ser) {
+        activeSeries = ser.getAttribute('data-series');
+        render();
+        return;
+      }
+      const btn = e.target.closest('[data-pick]');
+      if (btn) {
+        pickedCode = btn.getAttribute('data-pick');
+        render();
+        return;
+      }
+      if (e.target.id === 'toggle-theme-btn') {
+        darkMode = !darkMode;
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

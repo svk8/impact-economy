@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Трендовые дизайн-системы 2026 — АНО «Экономика влияния»</title>
+  <link rel="icon" type="image/png" href="assets/infinity-original.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@500;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #F2EFEA;
+      color: #141416;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(16, 16, 18, 0.96);
+      backdrop-filter: blur(12px);
+      color: #FFFFFF;
+      border-bottom: 2px solid #C61D12;
+    }
+    .topbar__inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .topbar__brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .topbar__brand img { width: 38px; height: auto; display: block; }
+    .topbar__nav {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.88);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 150ms;
+    }
+    .nav-pill:hover { background: rgba(255,255,255,0.16); color: #FFF; }
+    .nav-pill.is-active { background: #C61D12; border-color: #C61D12; color: #FFF; }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 34px 24px 80px;
+    }
+    .page-head { margin-bottom: 22px; }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #C61D12;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 2.05rem;
+      line-height: 1.2;
+    }
+    .page-head p {
+      margin: 8px 0 0;
+      color: #5A554E;
+      max-width: 800px;
+      font-size: 0.95rem;
+    }
+
+    .group-tabs {
+      display: inline-flex;
+      background: #E4DDD1;
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+    .group-tab {
+      border: none;
+      background: transparent;
+      color: #4D4740;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 150ms;
+    }
+    .group-tab.is-active {
+      background: #141416;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Master System Cards */
+    .ds-list { display: flex; flex-direction: column; gap: 34px; }
+    .ds-card {
+      background: #FFFFFF;
+      border: 1px solid #DFD8CC;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 26px rgba(20, 18, 16, 0.06);
+    }
+    .ds-card__header {
+      padding: 22px 26px;
+      border-bottom: 1px solid #ECE6DC;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      background: #FCFBF9;
+    }
+    .ds-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #141416;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+    .ds-badge--trend { background: #C61D12; }
+    .ds-title {
+      margin: 0;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.44rem;
+      color: #141416;
+    }
+    .ds-ref {
+      margin: 5px 0 0;
+      font-size: 0.86rem;
+      color: #625C54;
+      max-width: 720px;
+    }
+    .btn-expand {
+      border: 1.5px solid #141416;
+      background: #141416;
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 150ms;
+    }
+    .btn-expand:hover { background: #C61D12; border-color: #C61D12; }
+
+    /* Passport */
+    .ds-passport {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1.15fr;
+      gap: 20px;
+      padding: 18px 26px;
+      border-bottom: 1px solid #ECE6DC;
+      background: #FAF8F5;
+    }
+    .pass-block__lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #7A736A;
+      margin-bottom: 9px;
+    }
+    .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+    .swatch-item { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+    .swatch-color {
+      width: 42px; height: 34px; border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.12);
+      transition: transform 140ms;
+    }
+    .swatch-item:hover .swatch-color { transform: scale(1.08); }
+    .swatch-hex { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #555; }
+    .swatch-name { font-size: 9.5px; color: #777; }
+
+    /* Screens Canvas */
+    .screens-wrap { padding: 22px 26px 26px; background: #ECE8E1; }
+    .screens-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #5E5850;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .mock-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.14);
+      box-shadow: 0 10px 26px rgba(15, 15, 20, 0.1);
+      display: flex;
+      flex-direction: column;
+      background: #FFF;
+    }
+    .mock-chrome {
+      height: 26px;
+      background: #1E1E22;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: rgba(255,255,255,0.68);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .mock-dots { display: flex; gap: 5px; }
+    .mock-dots i { width: 7px; height: 7px; border-radius: 50%; display: block; background: rgba(255,255,255,0.28); }
+    .mock-body {
+      flex: 1;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 318px;
+      font-size: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Special Architectural Styles for Trendy Systems */
+    .geist-bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid #E4E4E7;
+      border-left: 1px solid #E4E4E7;
+      position: relative;
+    }
+    .geist-cell {
+      border-right: 1px solid #E4E4E7;
+      border-bottom: 1px solid #E4E4E7;
+      padding: 10px;
+      background: #FFFFFF;
+      position: relative;
+    }
+    .geist-plus {
+      position: absolute;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #A1A1AA;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .glass-backdrop {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(214, 38, 28, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 86% 82%, rgba(212, 169, 91, 0.34) 0%, transparent 52%),
+        linear-gradient(135deg, #F6EFE8 0%, #EAE4EC 55%, #F4EAE2 100%);
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 8px 24px rgba(20, 18, 24, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .ind-grid {
+      background-color: #E9E9E4;
+      background-image: radial-gradient(rgba(20,20,20,0.16) 1px, transparent 1px);
+      background-size: 10px 10px;
+    }
+    .ind-card {
+      background: #F7F7F4;
+      border: 1.5px solid #1C1C1C;
+      box-shadow: 2px 2px 0 #1C1C1C;
+    }
+
+    .dark-mesh {
+      background:
+        radial-gradient(circle at 80% 10%, rgba(225, 36, 26, 0.26) 0%, transparent 46%),
+        radial-gradient(circle at 12% 90%, rgba(212, 169, 91, 0.16) 0%, transparent 44%),
+        #09090B;
+      color: #FAFAFA;
+    }
+    .dark-bento {
+      background: rgba(24, 24, 27, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Fullscreen Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 12, 15, 0.74);
+      backdrop-filter: blur(5px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 1120px;
+      max-height: 92vh;
+      background: #FFF;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    .modal-top {
+      padding: 14px 20px;
+      background: #141416;
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-close {
+      border: 1px solid rgba(255,255,255,0.25);
+      background: transparent;
+      color: #FFF;
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .modal-content { overflow-y: auto; }
+
+    .toast {
+      position: fixed; right: 22px; bottom: 22px;
+      background: #141416; color: #FFF; padding: 10px 16px;
+      border-radius: 10px; border-left: 4px solid #C61D12;
+      font-size: 12.5px; font-weight: 500;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+      opacity: 0; transform: translateY(8px); transition: all 180ms;
+      pointer-events: none; z-index: 200;
+    }
+    .toast.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1060px) {
+      .ds-passport, .screens-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="topbar__brand">
+        <img src="assets/infinity-original.png" alt="АНО Экономика влияния">
+        <span>Трендовые дизайн-системы 2026 · АНО «Экономика влияния»</span>
+      </div>
+      <nav class="topbar__nav">
+        <a href="logo-original.html" class="nav-pill">Логотипы</a>
+        <a href="index.html" class="nav-pill" style="background:rgba(255,255,255,0.16);">← На портал</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div class="eyebrow">Главные визуальные направления 2026 · С реальными экранами портала</div>
+      <h1>Трендовые дизайн-системы для АНО «Экономика влияния»</h1>
+      <p>Пять самых сильных современных систем дизайна — с собственной геометрией сеток, стеклом, тактильностью и Bento-архитектурой (а не просто сменой цветов). Клик по цвету копирует HEX, кнопка справа раскрывает систему крупно во весь экран.</p>
+    </div>
+
+    <div class="group-tabs" role="tablist">
+      <button type="button" class="group-tab is-active" data-group="trend">Трендовые 2026 (T1–T5)</button>
+      <button type="button" class="group-tab" data-group="classic">Институциональные (DS-1..DS-5)</button>
+      <button type="button" class="group-tab" data-group="all">Все 10 систем</button>
+    </div>
+
+    <div class="ds-list" id="ds-list"></div>
+  </main>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <strong id="modal-title">Предпросмотр дизайн-системы</strong>
+        <button type="button" class="modal-close" id="modal-close">Закрыть ✕</button>
+      </div>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const MARK = 'assets/infinity-original.png';
+
+    const TREND_SYSTEMS = [
+      {
+        id: 't1',
+        group: 'trend',
+        code: 'T1 · TREND 2026',
+        name: 'Warm Editorial AI (Anthropic · Kinfolk Craft)',
+        ref: 'Главный интеллектуальный тренд 2026: тёплая льняная бумага, терракотово-алый акцент, спокойная книжная антиква, никаких агрессивных теней и «пластика». Ощущение дорогого журнала и живого ума.',
+        fontsLabel: 'Lora (Книжная антиква) + Inter (Мягкий гротеск)',
+        headingFont: "'Lora', Georgia, serif",
+        bodyFont: "'Inter', sans-serif",
+        headingTransform: 'none',
+        radius: '14px',
+        btnRadius: '999px',
+        colors: [
+          { hex: '#F4EFE8', name: 'Лён' },
+          { hex: '#FAF8F5', name: 'Свет' },
+          { hex: '#1F1D1A', name: 'Эспрессо' },
+          { hex: '#C43826', name: 'Терракота' },
+          { hex: '#DDD4C7', name: 'Песок' }
+        ],
+        ui: { accentBg: '#C43826', accentFg: '#FFF', primaryBg: '#1F1D1A', primaryFg: '#F4EFE8', badgeBg: '#F6E2DD', badgeFg: '#9E2A1B' },
+        renderScreens: (large) => {
+          const p = large ? '28px' : '15px';
+          return `
+            <div class="mock-frame" style="border-color:#DDD4C7;">
+              <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>01 · ГЛАВНАЯ</span></div>
+              <div class="mock-body" style="background:#F4EFE8; color:#1F1D1A; padding:${p};">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div style="display:flex; align-items:flex-end; gap:7px;">
+                    <img src="${MARK}" alt="" style="width:${large ? 40 : 28}px;">
+                    <span style="font-family:'Lora',serif; font-weight:700; font-size:${large ? '1rem' : '11px'};">Экономика влияния</span>
+                  </div>
+                  <span style="background:#1F1D1A; color:#F4EFE8; padding:${large ? '6px 14px' : '3px 9px'}; border-radius:999px; font-size:${large ? '11.5px' : '8.5px'}; font-weight:600;">Кабинет</span>
+                </div>
+                <div style="background:#FAF8F5; border:1px solid #E5DDD0; border-radius:16px; padding:${large ? '28px' : '15px'};">
+                  <div style="font-size:${large ? '11px' : '8.5px'}; color:#C43826; font-weight:600; margin-bottom:6px;">Образование · Наука · Сообщество</div>
+                  <div style="font-family:'Lora',serif; font-size:${large ? '2.1rem' : '1.14rem'}; font-weight:600; line-height:1.15; margin-bottom:8px;">
+                    Управление проектами <em style="color:#C43826;">влияния</em>
+                  </div>
+                  <div style="font-size:${large ? '0.94rem' : '10px'}; color:#5E574E; margin-bottom:12px;">
+                    Совместные программы с МГИМО, прикладные корпоративные исследования и живое сообщество практиков.
+                  </div>
+                  <div style="display:flex; gap:8px;">
+                    <span style="background:#C43826; color:#FFF; padding:${large ? '8px 16px' : '5px 11px'}; border-radius:999px; font-size:${large ? '12px' : '9px'}; font-weight:600;">Войти в ЛК</span>
+                    <span style="background:#ECE5DA; color:#1F1D1A; padding:${large ? '8px 16px' : '5px 11px'}; border-radius:999px; font-size:${large ? '12px' : '9px'}; font-weight:600;">Партнёрам</span>
+                  </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                  <div style="background:#FAF8F5; border:1px solid #E5DDD0; border-radius:14px; padding:${large ? '14px' : '10px'};">
+                    <div style="font-family:'Lora',serif; font-size:${large ? '1.5rem' : '16px'}; font-weight:700;">42</div>
+                    <div style="font-size:${large ? '11px' : '9px'}; color:#6B6359;">Корпоративных исследования</div>
+                  </div>
+                  <div style="background:#FAF8F5; border:1px solid #E5DDD0; border-radius:14px; padding:${large ? '14px' : '10px'};">
+                    <div style="font-family:'Lora',serif; font-size:${large ? '1.5rem' : '16px'}; font-weight:700; color:#C43826;">1 480+</div>
+                    <div style="font-size:${large ? '11px' : '9px'}; color:#6B6359;">Участников сообщества</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mock-frame" style="border-color:#DDD4C7;">
+              <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>02 · ЛК СТУДЕНТА</span></div>
+              <div class="mock-body" style="background:#F4EFE8; color:#1F1D1A; padding:${p};">
+                <div style="font-family:'Lora',serif; font-size:${large ? '1.3rem' : '13px'}; font-weight:600;">Добро пожаловать, Анна</div>
+                <div style="background:#FAF8F5; border:1px solid #E5DDD0; border-radius:14px; padding:${large ? '16px' : '11px'};">
+                  <div style="display:flex; justify-content:space-between; font-size:${large ? '12px' : '9.5px'}; margin-bottom:6px;">
+                    <span>Трек «Двойной диплом МГИМО»</span><strong style="color:#C43826;">67%</strong>
+                  </div>
+                  <div style="height:6px; background:#E6DDD0; border-radius:99px;"><div style="width:67%; height:100%; background:#C43826; border-radius:99px;"></div></div>
+                </div>
+                <div style="background:#FAF8F5; border:1px solid #E5DDD0; border-radius:14px; padding:${large ? '16px' : '11px'};">
+                  <div style="font-size:${large ? '10px' : '8.5px'}; color:#847A6E; margin-bottom:3px;">Домашнее задание · до 29.12</div>
+                  <div style="font-family:'Lora',serif; font-weight:600; font-size:${large ? '1rem' : '11px'}; margin-bottom:8px;">Расчёт базовой модели SROI для корпорации</div>
+                  <span style="background:#1F1D1A; color:#FFF; padding:${large ? '6px 14px' : '4px 10px'}; border-radius:999px; font-size:${large ? '11px' : '8.5px'}; font-weight:600;">Отправить работу</span>
+                </div>
+                <div style="background:#F6E8E4; border-radius:14px; padding:${large ? '14px' : '10px'}; display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-weight:700; color:#9E2A1B; font-size:${large ? '13px' : '10px'};">EV-ESG-2027</span>
+                  <span style="font-size:${large ? '11px' : '8.5px'}; font-weight:600; color:#9E2A1B;">Скопировать код</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mock-frame" style="border-color:#DDD4C7;">
+              <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>03 · НАУКА & TIMEPAD</span></div>
+              <div class="mock-body" style="background:#F4EFE8; color:#1F1D1A; padding:${p};">
+                <div style="background:#FAF8F5; border:1px solid #E5DDD0; border-radius:14px; padding:${large ? '16px' : '11px'};">
+                  <span style="background:#F6E2DD; color:#9E2A1B; font-size:${large ? '10px' : '8px'}; font-weight:700; padding:3px 9px; border-radius:999px;">28 января · МГИМО</span>
+                  <div style="font-family:'Lora',serif; font-weight:600; font-size:${large ? '1.1rem' : '12px'}; margin:7px 0 9px;">Форум «Проекты влияния 2027»</div>
+                  <span style="background:#C43826; color:#FFF; padding:${large ? '6px 14px' : '4px 10px'}; border-radius:999px; font-size:${large ? '11px' : '8.5px'}; font-weight:600;">Билет через TimePad</span>
+                </div>
+                <div style="background:#FAF8F5; border:1px solid #E5DDD0; border-radius:14px; padding:${large ? '16px' : '11px'};">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '10px' : '8px'}; color:#847A6E;">АРХИВ СКАНОВ · PDF/A</div>
+                  <div style="font-family:'Lora',serif; font-weight:600; font-size:${large ? '0.96rem' : '10.5px'}; margin:4px 0 8px;">Налоговые преференции при корпоративных НИОКР</div>
+                  <span style="border:1px solid #1F1D1A; padding:${large ? '5px 12px' : '3px 9px'}; border-radius:999px; font-size:${large ? '11px' : '8.5px'}; font-weight:600;">Читать скан</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 't2',
+        group: 'trend',
+        code: 'T2 · TREND 2026',
+        name: 'Precision Bento & Hairline Grid (Vercel Geist · Linear)',
+        ref: 'Культовый инженерный минимализм: сплошные Bento-ячейки с общими 1px-гранями, крестики «+» в узлах сетки, идеальная чистота белого/чёрного и точечный лазерно-алый акцент.',
+        fontsLabel: 'Inter Tight / Bold + JetBrains Mono (Табулярные цифры)',
+        headingFont: "'Inter', sans-serif",
+        bodyFont: "'Inter', sans-serif",
+        headingTransform: 'none',
+        radius: '0px (Сетка) / 6px (Кнопки)',
+        btnRadius: '6px',
+        colors: [
+          { hex: '#FAFAFA', name: 'Канва' },
+          { hex: '#FFFFFF', name: 'Ячейка' },
+          { hex: '#09090B', name: 'Чёрный' },
+          { hex: '#E11D1D', name: 'Лазер' },
+          { hex: '#E4E4E7', name: 'Линия' }
+        ],
+        ui: { accentBg: '#E11D1D', accentFg: '#FFF', primaryBg: '#09090B', primaryFg: '#FFF', badgeBg: '#F4F4F5', badgeFg: '#18181B' },
+        renderScreens: (large) => {
+          const p = large ? '26px' : '13px';
+          return `
+            <div class="mock-frame" style="border-color:#E4E4E7;">
+              <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>01 · BENTO GRID</span></div>
+              <div class="mock-body" style="background:#FAFAFA; color:#09090B; padding:${p}; gap:0;">
+                <div style="border:1px solid #E4E4E7; background:#FFF; padding:${large ? '12px 16px' : '8px 10px'}; display:flex; justify-content:space-between; align-items:center;">
+                  <div style="display:flex; align-items:center; gap:7px;">
+                    <img src="${MARK}" alt="" style="width:${large ? 34 : 24}px;">
+                    <strong style="font-size:${large ? '0.92rem' : '10.5px'}; letter-spacing:-0.02em;">ЭКОНОМИКА ВЛИЯНИЯ</strong>
+                  </div>
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:${large ? '10.5px' : '8px'}; color:#E11D1D;">● LIVE</span>
+                </div>
+                <div style="border-left:1px solid #E4E4E7; border-right:1px solid #E4E4E7; background:#FFF; padding:${large ? '26px' : '14px'}; position:relative;">
+                  <span class="geist-plus" style="top:-6px; left:-4px;">+</span>
+                  <span class="geist-plus" style="top:-6px; right:-4px;">+</span>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '10.5px' : '8px'}; color:#71717A; margin-bottom:5px;">[АНО · ОБРАЗОВАНИЕ · НАУКА]</div>
+                  <div style="font-size:${large ? '2rem' : '1.08rem'}; font-weight:800; letter-spacing:-0.03em; line-height:1.1; margin-bottom:10px;">
+                    Инфраструктура проектов влияния.
+                  </div>
+                  <div style="display:flex; gap:6px;">
+                    <span style="background:#09090B; color:#FFF; padding:${large ? '7px 14px' : '4px 9px'}; border-radius:6px; font-size:${large ? '11.5px' : '8.5px'}; font-weight:600;">ЛК студента →</span>
+                    <span style="border:1px solid #D4D4D8; padding:${large ? '7px 14px' : '4px 9px'}; border-radius:6px; font-size:${large ? '11.5px' : '8.5px'}; font-weight:600;">Органиграм</span>
+                  </div>
+                </div>
+                <div class="geist-bento">
+                  <div class="geist-cell">
+                    <span class="geist-plus" style="top:-6px; left:-4px;">+</span>
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '1.4rem' : '14px'}; font-weight:700;">12+</div>
+                    <div style="font-size:${large ? '11px' : '8.5px'}; color:#71717A;">Программ с МГИМО</div>
+                  </div>
+                  <div class="geist-cell">
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '1.4rem' : '14px'}; font-weight:700; color:#E11D1D;">2.84×</div>
+                    <div style="font-size:${large ? '11px' : '8.5px'}; color:#71717A;">Медианный SROI</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mock-frame" style="border-color:#E4E4E7;">
+              <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>02 · LMS BENTO</span></div>
+              <div class="mock-body" style="background:#FAFAFA; color:#09090B; padding:${p}; gap:0;">
+                <div class="geist-bento" style="grid-template-columns:1fr;">
+                  <div class="geist-cell" style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong style="font-size:${large ? '1rem' : '11px'};">Прогресс модуля</strong>
+                    <span style="font-family:'JetBrains Mono',monospace; color:#E11D1D; font-weight:700;">67%</span>
+                  </div>
+                  <div class="geist-cell">
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '10px' : '8px'}; color:#71717A;">HW-02 · DEADLINE 29.12</div>
+                    <div style="font-weight:700; font-size:${large ? '0.96rem' : '10.5px'}; margin:4px 0 8px;">Паспорт ESG-метрик и модель SROI</div>
+                    <span style="background:#09090B; color:#FFF; padding:${large ? '5px 11px' : '3px 8px'}; border-radius:6px; font-size:${large ? '11px' : '8.5px'}; font-weight:600;">Сдать файл</span>
+                  </div>
+                  <div class="geist-cell" style="background:#FAFAFA; display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-family:'JetBrains Mono',monospace; font-size:${large ? '12px' : '9.5px'}; font-weight:700;">EV-ESG-2027</span>
+                    <span style="border:1px solid #D4D4D8; background:#FFF; padding:2px 8px; border-radius:5px; font-size:${large ? '10.5px' : '8px'}; font-weight:600;">Copy</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mock-frame" style="border-color:#E4E4E7;">
+              <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>03 · TIMEPAD & SCAN</span></div>
+              <div class="mock-body" style="background:#FAFAFA; color:#09090B; padding:${p}; gap:0;">
+                <div class="geist-bento" style="grid-template-columns:1fr;">
+                  <div class="geist-cell">
+                    <span class="geist-plus" style="top:-6px; right:-4px;">+</span>
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '10px' : '8px'}; color:#E11D1D;">TIMEPAD · #3184920</div>
+                    <div style="font-weight:700; font-size:${large ? '1.05rem' : '11.5px'}; margin:4px 0 8px;">Форум «Проекты влияния 2027»</div>
+                    <span style="background:#E11D1D; color:#FFF; padding:${large ? '5px 12px' : '3px 8px'}; border-radius:6px; font-size:${large ? '11px' : '8.5px'}; font-weight:600;">Записаться ↗</span>
+                  </div>
+                  <div class="geist-cell">
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '10px' : '8px'}; color:#71717A;">DOI 10.5281/EV.2026</div>
+                    <div style="font-weight:600; font-size:${large ? '0.94rem' : '10.5px'}; margin:4px 0 8px;">Скан статьи: Налоговые преференции НИОКР</div>
+                    <span style="border:1px solid #09090B; padding:2px 8px; border-radius:5px; font-size:${large ? '10.5px' : '8px'}; font-weight:600;">PDF/A 300 DPI</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 't3',
+        group: 'trend',
+        code: 'T3 · TREND 2026',
+        name: 'Liquid Glass / Spatial Depth (Apple Spatial · Матовое стекло)',
+        ref: 'Свежий виток пространственного UI: полупрозрачные стеклянные панели с внутренним световым бликом поверх мягкого рубиново-золотого свечения — воздух, глубина и технологичный премиум.',
+        fontsLabel: 'Manrope Bold + Inter (Воздушный неогротеск)',
+        headingFont: "'Manrope', 'Inter', sans-serif",
+        bodyFont: "'Inter', sans-serif",
+        headingTransform: 'none',
+        radius: '20px',
+        btnRadius: '999px',
+        colors: [
+          { hex: '#F4EAE2', name: 'Шёлк' },
+          { hex: '#FFFFFF', name: 'Блик 60%' },
+          { hex: '#17151A', name: 'Индиго-чёрный' },
+          { hex: '#D6261C', name: 'Рубин' },
+          { hex: '#D4A95B', name: 'Свет' }
+        ],
+        ui: { accentBg: '#D6261C', accentFg: '#FFF', primaryBg: '#17151A', primaryFg: '#FFF', badgeBg: 'rgba(214,38,28,0.12)', badgeFg: '#B31B12' },
+        renderScreens: (large) => {
+          const p = large ? '26px' : '14px';
+          return `
+            <div class="mock-frame">
+              <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>01 · LIQUID GLASS</span></div>
+              <div class="mock-body glass-backdrop" style="color:#17151A; padding:${p};">
+                <div class="glass-panel" style="border-radius:999px; padding:${large ? '8px 16px' : '5px 10px'}; display:flex; justify-content:space-between; align-items:center;">
+                  <div style="display:flex; align-items:center; gap:7px;">
+                    <img src="${MARK}" alt="" style="width:${large ? 34 : 24}px;">
+                    <strong style="font-family:'Manrope',sans-serif; font-size:${large ? '0.92rem' : '10px'};">Экономика влияния</strong>
+                  </div>
+                  <span style="background:#17151A; color:#FFF; padding:${large ? '5px 12px' : '2px 8px'}; border-radius:999px; font-size:${large ? '11px' : '8px'}; font-weight:600;">Войти</span>
+                </div>
+                <div class="glass-panel" style="border-radius:20px; padding:${large ? '26px' : '14px'};">
+                  <div style="font-size:${large ? '10.5px' : '8px'}; font-weight:700; color:#C61D12; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:5px;">Пространство АНО & МГИМО</div>
+                  <div style="font-family:'Manrope',sans-serif; font-size:${large ? '1.95rem' : '1.08rem'}; font-weight:800; line-height:1.12; margin-bottom:8px;">
+                    Экосистема проектов влияния
+                  </div>
+                  <div style="font-size:${large ? '0.9rem' : '9.5px'}; opacity:0.75; margin-bottom:11px;">Лекции, научные исследования, TimePad и партнёрские промокоды в одном окне.</div>
+                  <span style="background:linear-gradient(135deg,#D6261C,#9E140C); color:#FFF; padding:${large ? '8px 16px' : '5px 11px'}; border-radius:999px; font-size:${large ? '12px' : '9px'}; font-weight:600; box-shadow:0 6px 16px rgba(214,38,28,0.3);">Открыть ЛК</span>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <div class="glass-panel" style="border-radius:16px; padding:${large ? '14px' : '9px'};">
+                    <div style="font-family:'Manrope',sans-serif; font-weight:800; font-size:${large ? '1.4rem' : '15px'};">12+</div>
+                    <div style="font-size:${large ? '11px' : '8.5px'}; opacity:0.68;">Программ с вузами</div>
+                  </div>
+                  <div class="glass-panel" style="border-radius:16px; padding:${large ? '14px' : '9px'};">
+                    <div style="font-family:'Manrope',sans-serif; font-weight:800; font-size:${large ? '1.4rem' : '15px'}; color:#C61D12;">1 480</div>
+                    <div style="font-size:${large ? '11px' : '8.5px'}; opacity:0.68;">Сообщество</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mock-frame">
+              <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>02 · GLASS LMS</span></div>
+              <div class="mock-body glass-backdrop" style="color:#17151A; padding:${p};">
+                <div class="glass-panel" style="border-radius:18px; padding:${large ? '16px' : '11px'};">
+                  <div style="display:flex; justify-content:space-between; font-size:${large ? '12px' : '9.5px'}; font-weight:700; margin-bottom:6px;">
+                    <span>Двойной диплом</span><span style="color:#C61D12;">67%</span>
+                  </div>
+                  <div style="height:7px; background:rgba(20,20,24,0.1); border-radius:99px;"><div style="width:67%; height:100%; background:linear-gradient(90deg,#D6261C,#E57A44); border-radius:99px;"></div></div>
+                </div>
+                <div class="glass-panel" style="border-radius:18px; padding:${large ? '16px' : '11px'};">
+                  <div style="font-size:${large ? '10px' : '8px'}; opacity:0.65; margin-bottom:3px;">Модуль 2 · ДЗ</div>
+                  <div style="font-weight:700; font-size:${large ? '0.96rem' : '10.5px'}; margin-bottom:8px;">Расчёт SROI и паспорта ESG</div>
+                  <span style="background:#17151A; color:#FFF; padding:${large ? '6px 14px' : '4px 10px'}; border-radius:999px; font-size:${large ? '11px' : '8.5px'}; font-weight:600;">Загрузить ответ</span>
+                </div>
+                <div class="glass-panel" style="border-radius:18px; padding:${large ? '14px' : '10px'}; display:flex; justify-content:space-between; align-items:center;">
+                  <strong style="font-family:'JetBrains Mono',monospace; font-size:${large ? '13px' : '10px'};">EV-ESG-2027</strong>
+                  <span style="background:rgba(214,38,28,0.12); color:#B31B12; padding:3px 9px; border-radius:999px; font-size:${large ? '10.5px' : '8px'}; font-weight:700;">Активирован</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mock-frame">
+              <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>03 · GLASS EVENTS</span></div>
+              <div class="mock-body glass-backdrop" style="color:#17151A; padding:${p};">
+                <div class="glass-panel" style="border-radius:18px; padding:${large ? '16px' : '11px'};">
+                  <div style="font-size:${large ? '10px' : '8px'}; font-weight:700; color:#C61D12;">28.01.2027 · TIMEPAD</div>
+                  <div style="font-family:'Manrope',sans-serif; font-weight:800; font-size:${large ? '1.08rem' : '11.5px'}; margin:5px 0 9px;">Форум «Проекты влияния 2027»</div>
+                  <span style="background:#FF4D29; color:#FFF; padding:${large ? '6px 14px' : '4px 10px'}; border-radius:999px; font-size:${large ? '11px' : '8.5px'}; font-weight:600;">Получить билет</span>
+                </div>
+                <div class="glass-panel" style="border-radius:18px; padding:${large ? '16px' : '11px'};">
+                  <div style="font-size:${large ? '10px' : '8px'}; opacity:0.65;">СКАН СТАТЬИ · 300 DPI</div>
+                  <div style="font-weight:700; font-size:${large ? '0.94rem' : '10.5px'}; margin:4px 0 8px;">Верификация корпоративных НИОКР</div>
+                  <span style="background:rgba(255,255,255,0.8); padding:4px 10px; border-radius:999px; font-size:${large ? '10.5px' : '8.5px'}; font-weight:600;">Открыть PDF</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 't4',
+        group: 'trend',
+        code: 'T4 · TREND 2026',
+        name: 'Neo-Industrial Tool (Teenage Engineering · Braun 2.0)',
+        ref: 'Сверххарактерный тактильный тренд: техническая точечная бумага, графитовые 1.5px контуры с жёсткой тенью-ступенькой, индексы [01], сигнальный алый — сайт ощущается как точный интеллектуальный прибор.',
+        fontsLabel: 'JetBrains Mono + Inter Bold (Инструментальный стиль)',
+        headingFont: "'Inter', sans-serif",
+        bodyFont: "'Inter', sans-serif",
+        headingTransform: 'uppercase',
+        radius: '6px',
+        btnRadius: '4px',
+        colors: [
+          { hex: '#E9E9E4', name: 'Металл' },
+          { hex: '#F7F7F4', name: 'Корпус' },
+          { hex: '#1C1C1C', name: 'Графит' },
+          { hex: '#E83015', name: 'Сигнал' },
+          { hex: '#6E6E68', name: 'Шкала' }
+        ],
+        ui: { accentBg: '#E83015', accentFg: '#FFF', primaryBg: '#1C1C1C', primaryFg: '#FFF', badgeBg: '#E9E9E4', badgeFg: '#1C1C1C' },
+        renderScreens: (large) => {
+          const p = large ? '24px' : '13px';
+          return `
+            <div class="mock-frame" style="border-color:#1C1C1C;">
+              <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>01 · SYSTEM_HOME</span></div>
+              <div class="mock-body ind-grid" style="color:#1C1C1C; padding:${p};">
+                <div class="ind-card" style="border-radius:6px; padding:${large ? '10px 14px' : '6px 9px'}; display:flex; justify-content:space-between; align-items:center;">
+                  <div style="display:flex; align-items:center; gap:7px;">
+                    <img src="${MARK}" alt="" style="width:${large ? 34 : 24}px;">
+                    <span style="font-family:'JetBrains Mono',monospace; font-weight:700; font-size:${large ? '0.88rem' : '9.5px'};">ANO // IMPACT_ECONOMY</span>
+                  </div>
+                  <span style="background:#E83015; color:#FFF; font-family:'JetBrains Mono',monospace; font-size:${large ? '10px' : '8px'}; padding:2px 6px; border-radius:3px;">LMS</span>
+                </div>
+                <div class="ind-card" style="border-radius:6px; padding:${large ? '22px' : '12px'};">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '10px' : '8px'}; color:#E83015; margin-bottom:4px;">[01] ОБРАЗОВАНИЕ · НАУКА · СООБЩЕСТВО</div>
+                  <div style="font-size:${large ? '1.85rem' : '1.04rem'}; font-weight:800; text-transform:uppercase; line-height:1.08; margin-bottom:9px;">
+                    ЭКОНОМИКА ВЛИЯНИЯ
+                  </div>
+                  <div style="display:flex; gap:6px;">
+                    <span style="background:#E83015; color:#FFF; border:1.5px solid #1C1C1C; padding:${large ? '7px 14px' : '4px 9px'}; border-radius:4px; font-family:'JetBrains Mono',monospace; font-size:${large ? '11px' : '8px'}; font-weight:700;">START_LMS</span>
+                    <span style="background:#F7F7F4; border:1.5px solid #1C1C1C; padding:${large ? '7px 14px' : '4px 9px'}; border-radius:4px; font-family:'JetBrains Mono',monospace; font-size:${large ? '11px' : '8px'}; font-weight:700;">PARTNERS</span>
+                  </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <div class="ind-card" style="border-radius:6px; padding:${large ? '12px' : '8px'};">
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '1.35rem' : '14px'}; font-weight:700;">42</div>
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '9.5px' : '7.5px'}; color:#666;">R&D_STUDIES</div>
+                  </div>
+                  <div class="ind-card" style="border-radius:6px; padding:${large ? '12px' : '8px'};">
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '1.35rem' : '14px'}; font-weight:700; color:#E83015;">1480</div>
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '9.5px' : '7.5px'}; color:#666;">COMMUNITY</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mock-frame" style="border-color:#1C1C1C;">
+              <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>02 · STUDENT_CONSOLE</span></div>
+              <div class="mock-body ind-grid" style="color:#1C1C1C; padding:${p};">
+                <div class="ind-card" style="border-radius:6px; padding:${large ? '14px' : '10px'};">
+                  <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:${large ? '11px' : '9px'}; font-weight:700; margin-bottom:6px;">
+                    <span>[PROGRESS]</span><span style="color:#E83015;">67%</span>
+                  </div>
+                  <div style="height:8px; background:#E2E2DC; border:1px solid #1C1C1C;"><div style="width:67%; height:100%; background:#E83015;"></div></div>
+                </div>
+                <div class="ind-card" style="border-radius:6px; padding:${large ? '14px' : '10px'};">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '10px' : '8px'}; color:#666;">TASK_02 // DUE 29.12</div>
+                  <div style="font-weight:700; font-size:${large ? '0.94rem' : '10.5px'}; margin:4px 0 8px;">Модель SROI и паспорт ESG</div>
+                  <span style="background:#1C1C1C; color:#FFF; font-family:'JetBrains Mono',monospace; font-size:${large ? '10.5px' : '8px'}; padding:4px 9px; border-radius:4px;">UPLOAD_HW ↑</span>
+                </div>
+                <div class="ind-card" style="border-radius:6px; padding:${large ? '12px' : '9px'}; display:flex; justify-content:space-between; align-items:center;">
+                  <strong style="font-family:'JetBrains Mono',monospace; font-size:${large ? '12px' : '9.5px'};">EV-ESG-2027</strong>
+                  <span style="background:#E83015; color:#FFF; font-family:'JetBrains Mono',monospace; font-size:${large ? '10px' : '8px'}; padding:2px 7px; border-radius:3px;">COPY</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mock-frame" style="border-color:#1C1C1C;">
+              <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>03 · TIMEPAD_LOG</span></div>
+              <div class="mock-body ind-grid" style="color:#1C1C1C; padding:${p};">
+                <div class="ind-card" style="border-radius:6px; padding:${large ? '14px' : '10px'};">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '10px' : '8px'}; color:#E83015;">[EVENT] 28.01.2027</div>
+                  <div style="font-weight:800; font-size:${large ? '1rem' : '11px'}; margin:4px 0 8px;">ФОРУМ «ПРОЕКТЫ ВЛИЯНИЯ 2027»</div>
+                  <span style="background:#E83015; color:#FFF; border:1.5px solid #1C1C1C; font-family:'JetBrains Mono',monospace; font-size:${large ? '10.5px' : '8px'}; padding:4px 9px; border-radius:4px;">TIMEPAD_TICKET</span>
+                </div>
+                <div class="ind-card" style="border-radius:6px; padding:${large ? '14px' : '10px'};">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '10px' : '8px'}; color:#666;">[SCAN] PDF/A 300DPI</div>
+                  <div style="font-weight:700; font-size:${large ? '0.94rem' : '10.5px'}; margin:4px 0 8px;">Налоговые вычеты по ст. 262 НК РФ</div>
+                  <span style="border:1.5px solid #1C1C1C; font-family:'JetBrains Mono',monospace; font-size:${large ? '10px' : '8px'}; padding:3px 8px; border-radius:4px;">VIEW_PDF</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 't5',
+        group: 'trend',
+        code: 'T5 · TREND 2026',
+        name: 'Dark Mesh Bento & Aura (Linear Dark · Resend · Framer)',
+        ref: 'Флагманский тёмный стиль мировых технологических и деловых платформ: глубокий бархатный #09090B, тончайшие светящиеся грани карточек и мягкое рубиново-золотое свечение в глубине.',
+        fontsLabel: 'Inter SemiBold + JetBrains Mono + Lora Accents',
+        headingFont: "'Inter', sans-serif",
+        bodyFont: "'Inter', sans-serif",
+        headingTransform: 'none',
+        radius: '14px',
+        btnRadius: '9px',
+        colors: [
+          { hex: '#09090B', name: 'Глубина' },
+          { hex: '#18181B', name: 'Карточка' },
+          { hex: '#FAFAFA', name: 'Белый' },
+          { hex: '#E1241A', name: 'Рубин' },
+          { hex: '#D4A95B', name: 'Золото' }
+        ],
+        ui: { accentBg: '#E1241A', accentFg: '#FFF', primaryBg: '#FAFAFA', primaryFg: '#09090B', badgeBg: 'rgba(225,36,26,0.2)', badgeFg: '#FF948A' },
+        renderScreens: (large) => {
+          const p = large ? '26px' : '14px';
+          return `
+            <div class="mock-frame" style="border-color:#27272A;">
+              <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>01 · DARK BENTO</span></div>
+              <div class="mock-body dark-mesh" style="padding:${p};">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div style="display:flex; align-items:center; gap:7px;">
+                    <img src="${MARK}" alt="" style="width:${large ? 36 : 25}px;">
+                    <strong style="font-size:${large ? '0.94rem' : '10.5px'};">Экономика влияния</strong>
+                  </div>
+                  <span style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.16); padding:${large ? '5px 12px' : '2px 8px'}; border-radius:999px; font-size:${large ? '11px' : '8px'};">ЛК</span>
+                </div>
+                <div class="dark-bento" style="border-radius:14px; padding:${large ? '26px' : '14px'};">
+                  <span style="display:inline-flex; align-items:center; gap:5px; font-size:${large ? '10.5px' : '8px'}; color:#FF948A; background:rgba(225,36,26,0.16); border:1px solid rgba(225,36,26,0.35); padding:2px 8px; border-radius:999px; margin-bottom:7px;">● МГИМО & Корпорации</span>
+                  <div style="font-size:${large ? '2rem' : '1.08rem'}; font-weight:700; letter-spacing:-0.025em; line-height:1.12; margin-bottom:8px;">
+                    Управление проектами влияния
+                  </div>
+                  <div style="font-size:${large ? '0.9rem' : '9.5px'}; color:#A1A1AA; margin-bottom:12px;">Образование, наука с налоговым эффектом и закрытое сообщество.</div>
+                  <div style="display:flex; gap:7px;">
+                    <span style="background:#FAFAFA; color:#09090B; padding:${large ? '7px 14px' : '4px 10px'}; border-radius:8px; font-size:${large ? '11.5px' : '8.5px'}; font-weight:700;">Войти в ЛК</span>
+                    <span style="background:rgba(225,36,26,0.2); border:1px solid rgba(225,36,26,0.45); color:#FFD0CC; padding:${large ? '7px 14px' : '4px 10px'}; border-radius:8px; font-size:${large ? '11.5px' : '8.5px'}; font-weight:600;">Партнёрам</span>
+                  </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <div class="dark-bento" style="border-radius:12px; padding:${large ? '14px' : '9px'};">
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '1.4rem' : '14px'}; font-weight:700; color:#D4A95B;">42</div>
+                    <div style="font-size:${large ? '11px' : '8.5px'}; color:#A1A1AA;">НИОКР для бизнеса</div>
+                  </div>
+                  <div class="dark-bento" style="border-radius:12px; padding:${large ? '14px' : '9px'};">
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '1.4rem' : '14px'}; font-weight:700; color:#FF7E73;">1 480</div>
+                    <div style="font-size:${large ? '11px' : '8.5px'}; color:#A1A1AA;">Участников</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mock-frame" style="border-color:#27272A;">
+              <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>02 · DARK LMS</span></div>
+              <div class="mock-body dark-mesh" style="padding:${p};">
+                <div class="dark-bento" style="border-radius:14px; padding:${large ? '16px' : '11px'};">
+                  <div style="display:flex; justify-content:space-between; font-size:${large ? '12px' : '9.5px'}; margin-bottom:6px;">
+                    <span>Двойной диплом</span><strong style="color:#FF8B80;">67%</strong>
+                  </div>
+                  <div style="height:6px; background:rgba(255,255,255,0.1); border-radius:99px;"><div style="width:67%; height:100%; background:linear-gradient(90deg,#E1241A,#D4A95B); border-radius:99px;"></div></div>
+                </div>
+                <div class="dark-bento" style="border-radius:14px; padding:${large ? '16px' : '11px'};">
+                  <div style="font-size:${large ? '10px' : '8px'}; color:#A1A1AA;">Модуль 2 · Дедлайн 29.12</div>
+                  <div style="font-weight:600; font-size:${large ? '0.96rem' : '10.5px'}; margin:4px 0 8px;">Базовая модель SROI и ESG-паспорт</div>
+                  <span style="background:#E1241A; color:#FFF; padding:${large ? '6px 12px' : '4px 9px'}; border-radius:7px; font-size:${large ? '11px' : '8.5px'}; font-weight:600;">Сдать ДЗ</span>
+                </div>
+                <div class="dark-bento" style="border-radius:14px; padding:${large ? '14px' : '10px'}; display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-family:'JetBrains Mono',monospace; color:#D4A95B; font-weight:700; font-size:${large ? '12.5px' : '10px'};">EV-ESG-2027</span>
+                  <span style="font-size:${large ? '10.5px' : '8px'}; color:#A1A1AA;">Скопировать</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mock-frame" style="border-color:#27272A;">
+              <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>03 · DARK EVENTS</span></div>
+              <div class="mock-body dark-mesh" style="padding:${p};">
+                <div class="dark-bento" style="border-radius:14px; padding:${large ? '16px' : '11px'};">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '10px' : '8px'}; color:#FF8B80;">TIMEPAD · 28.01.2027</div>
+                  <div style="font-weight:700; font-size:${large ? '1.06rem' : '11.5px'}; margin:4px 0 9px;">Форум «Проекты влияния 2027»</div>
+                  <span style="background:#FF4D29; color:#FFF; padding:${large ? '6px 13px' : '4px 9px'}; border-radius:7px; font-size:${large ? '11px' : '8.5px'}; font-weight:600;">Оформить билет</span>
+                </div>
+                <div class="dark-bento" style="border-radius:14px; padding:${large ? '16px' : '11px'};">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:${large ? '10px' : '8px'}; color:#D4A95B;">PDF/A · 300 DPI</div>
+                  <div style="font-weight:600; font-size:${large ? '0.94rem' : '10.5px'}; margin:4px 0 8px;">Верификация корпоративных НИОКР</div>
+                  <span style="border:1px solid rgba(255,255,255,0.22); padding:3px 9px; border-radius:6px; font-size:${large ? '10.5px' : '8px'};">Открыть скан</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+    ];
+
+    const CLASSIC_SYSTEMS = [
+      {
+        id: 'ds1', group: 'classic', code: 'DS-1', name: 'Швейцарский манифест (Swiss Editorial)',
+        ref: 'Архивная бумага #F5EFE6, жёсткая сетка 1px (radius 2px), плотный гротеск Oswald + Inter.',
+        fontsLabel: 'Oswald Bold + Inter + JetBrains Mono', headingFont: "'Oswald',sans-serif", bodyFont: "'Inter',sans-serif", headingTransform: 'uppercase', radius: '2px', btnRadius: '2px',
+        colors: [{ hex: '#F5EFE6', name: 'Бумага' }, { hex: '#141416', name: 'Уголь' }, { hex: '#C61D12', name: 'Алый' }, { hex: '#B0863B', name: 'Латунь' }],
+        ui: { accentBg: '#C61D12', accentFg: '#FFF', primaryBg: '#141416', primaryFg: '#FFF', badgeBg: '#FCE9E7', badgeFg: '#A3160D' },
+        tokens: { bg: '#F5EFE6', surface: '#FFF', surfaceAlt: '#ECE4D8', ink: '#141416', muted: '#5E5850', border: '#141416', borderSoft: '#D5CBB9', heroBg: '#141416', heroFg: '#F5EFE6' }
+      },
+      {
+        id: 'ds2', group: 'classic', code: 'DS-2', name: 'Академический люкс / Think Tank (МГИМО)',
+        ref: 'Белая бумага, высокая антиква Cormorant, графит, кармин и латунное золото.',
+        fontsLabel: 'Cormorant Garamond + Inter', headingFont: "'Cormorant Garamond',serif", bodyFont: "'Inter',sans-serif", headingTransform: 'none', radius: '8px', btnRadius: '6px',
+        colors: [{ hex: '#FAF8F4', name: 'Алебастр' }, { hex: '#1C2230', name: 'Графит' }, { hex: '#9E1B1B', name: 'Кармин' }, { hex: '#A8823B', name: 'Золото' }],
+        ui: { accentBg: '#9E1B1B', accentFg: '#FFF', primaryBg: '#1C2230', primaryFg: '#FFF', badgeBg: '#F7ECDA', badgeFg: '#856222' },
+        tokens: { bg: '#FAF8F4', surface: '#FFF', surfaceAlt: '#F2EEE6', ink: '#1C2230', muted: '#5C6474', border: '#DCD5C8', borderSoft: '#E9E3D8', heroBg: '#1C2230', heroFg: '#FFF' }
+      },
+      {
+        id: 'ds3', group: 'classic', code: 'DS-3', name: 'Северный минимализм / Новый Форум',
+        ref: 'Ультрачистый светлый цифровой продукт (Stripe / WEF), мягкие тени и скругления 14px.',
+        fontsLabel: 'Inter Bold + Inter Regular', headingFont: "'Inter',sans-serif", bodyFont: "'Inter',sans-serif", headingTransform: 'none', radius: '14px', btnRadius: '10px',
+        colors: [{ hex: '#F7F8FA', name: 'Облако' }, { hex: '#111827', name: 'Антрацит' }, { hex: '#DC2626', name: 'Алый' }, { hex: '#64748B', name: 'Сталь' }],
+        ui: { accentBg: '#DC2626', accentFg: '#FFF', primaryBg: '#111827', primaryFg: '#FFF', badgeBg: '#FEE2E2', badgeFg: '#B91C1C' },
+        tokens: { bg: '#F7F8FA', surface: '#FFF', surfaceAlt: '#EEF1F6', ink: '#111827', muted: '#64748B', border: '#E2E8F0', borderSoft: '#E9EEF5', heroBg: '#FFFFFF', heroFg: '#111827' }
+      },
+      {
+        id: 'ds4', group: 'classic', code: 'DS-4', name: 'Ночной Давос / Executive Dark',
+        ref: 'Премиальный тёмный обсидиан с алым и золотом для закрытых форумов и корпоративных партнёров.',
+        fontsLabel: 'Lora + Inter + JetBrains Mono', headingFont: "'Lora',serif", bodyFont: "'Inter',sans-serif", headingTransform: 'none', radius: '12px', btnRadius: '8px',
+        colors: [{ hex: '#0D0E11', name: 'Обсидиан' }, { hex: '#17191F', name: 'Графит' }, { hex: '#E53425', name: 'Алый' }, { hex: '#D4A95B', name: 'Золото' }],
+        ui: { accentBg: '#E53425', accentFg: '#FFF', primaryBg: '#F4EFE6', primaryFg: '#0D0E11', badgeBg: 'rgba(229,52,37,0.2)', badgeFg: '#FF948A' },
+        tokens: { bg: '#0D0E11', surface: '#17191F', surfaceAlt: '#21242D', ink: '#F4EFE6', muted: '#9CA3AF', border: 'rgba(255,255,255,0.12)', borderSoft: 'rgba(255,255,255,0.08)', heroBg: '#17191F', heroFg: '#F4EFE6' }
+      },
+      {
+        id: 'ds5', group: 'classic', code: 'DS-5', name: 'Современный кампус / EdTech (Стрелка · ВШЭ)',
+        ref: 'Смелый алый Hero-блок, крупные цифры KPI и мягкие пилюли 999px для студенческого комьюнити.',
+        fontsLabel: 'Manrope ExtraBold + Inter', headingFont: "'Manrope',sans-serif", bodyFont: "'Inter',sans-serif", headingTransform: 'none', radius: '18px', btnRadius: '999px',
+        colors: [{ hex: '#FFFFFF', name: 'Белый' }, { hex: '#EFECE6', name: 'Камень' }, { hex: '#111111', name: 'Чёрный' }, { hex: '#D61F14', name: 'Алый' }],
+        ui: { accentBg: '#D61F14', accentFg: '#FFF', primaryBg: '#111111', primaryFg: '#FFF', badgeBg: '#111111', badgeFg: '#FFF' },
+        tokens: { bg: '#FFFFFF', surface: '#F4F1EB', surfaceAlt: '#EAE5DC', ink: '#111111', muted: '#57534E', border: '#E2DDD3', borderSoft: '#ECE7DF', heroBg: '#D61F14', heroFg: '#FFFFFF' }
+      }
+    ];
+
+    function renderClassicScreens(ds, large) {
+      const t = ds.tokens;
+      const p = large ? '26px' : '14px';
+      return `
+        <div class="mock-frame" style="background:${t.bg}; border-color:${t.borderSoft};">
+          <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>01 · ГЛАВНАЯ</span></div>
+          <div class="mock-body" style="background:${t.bg}; color:${t.ink}; padding:${p};">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <div style="display:flex; align-items:flex-end; gap:6px;"><img src="${MARK}" alt="" style="width:${large ? 38 : 25}px;"><strong style="font-family:${ds.headingFont}; font-size:${large ? '0.96rem' : '10.5px'}; text-transform:${ds.headingTransform};">Экономика влияния</strong></div>
+              <span style="background:${ds.ui.primaryBg}; color:${ds.ui.primaryFg}; padding:3px 8px; border-radius:${ds.btnRadius}; font-size:8.5px; font-weight:600;">ЛК</span>
+            </div>
+            <div style="background:${t.heroBg}; color:${t.heroFg}; padding:${large ? '24px' : '14px'}; border-radius:${ds.radius}; border:1px solid ${t.borderSoft};">
+              <div style="font-family:${ds.headingFont}; font-size:${large ? '1.9rem' : '1.06rem'}; font-weight:700; text-transform:${ds.headingTransform}; line-height:1.12; margin-bottom:8px;">Управление проектами влияния</div>
+              <span style="background:${ds.id === 'ds5' ? '#111' : ds.ui.accentBg}; color:#FFF; padding:${large ? '7px 14px' : '4px 9px'}; border-radius:${ds.btnRadius}; font-size:${large ? '11.5px' : '8.5px'}; font-weight:600;">ЛК студента</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div style="background:${t.surface}; border:1px solid ${t.border}; border-radius:${ds.radius}; padding:${large ? '12px' : '8px'};"><strong style="color:${ds.ui.accentBg};">12+</strong><div style="font-size:8.5px; color:${t.muted};">Программ</div></div>
+              <div style="background:${t.surface}; border:1px solid ${t.border}; border-radius:${ds.radius}; padding:${large ? '12px' : '8px'};"><strong>42</strong><div style="font-size:8.5px; color:${t.muted};">Исследований</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-frame" style="background:${t.bg}; border-color:${t.borderSoft};">
+          <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>02 · ЛК СТУДЕНТА</span></div>
+          <div class="mock-body" style="background:${t.bg}; color:${t.ink}; padding:${p};">
+            <div style="background:${t.surface}; border:1px solid ${t.border}; border-radius:${ds.radius}; padding:${large ? '14px' : '10px'};">
+              <div style="display:flex; justify-content:space-between; font-size:9.5px; font-weight:600; margin-bottom:5px;"><span>Прогресс</span><span style="color:${ds.ui.accentBg};">67%</span></div>
+              <div style="height:6px; background:${t.surfaceAlt}; border-radius:99px;"><div style="width:67%; height:100%; background:${ds.ui.accentBg}; border-radius:99px;"></div></div>
+            </div>
+            <div style="background:${t.surface}; border:1px solid ${t.border}; border-radius:${ds.radius}; padding:${large ? '14px' : '10px'};">
+              <div style="font-weight:700; font-size:${large ? '0.95rem' : '10.5px'}; margin-bottom:8px;">Модель SROI и ESG-паспорт</div>
+              <span style="background:${ds.ui.accentBg}; color:#FFF; padding:4px 9px; border-radius:${ds.btnRadius}; font-size:8.5px; font-weight:600;">Сдать ДЗ</span>
+            </div>
+          </div>
+        </div>
+        <div class="mock-frame" style="background:${t.bg}; border-color:${t.borderSoft};">
+          <div class="mock-chrome"><span class="mock-dots"><i></i><i></i><i></i></span><span>03 · TIMEPAD & НАУКА</span></div>
+          <div class="mock-body" style="background:${t.bg}; color:${t.ink}; padding:${p};">
+            <div style="background:${t.surface}; border:1px solid ${t.border}; border-radius:${ds.radius}; padding:${large ? '14px' : '10px'};">
+              <div style="font-weight:700; font-size:${large ? '1rem' : '11px'}; margin-bottom:8px;">Форум «Проекты влияния 2027»</div>
+              <span style="background:#FF4D29; color:#FFF; padding:4px 9px; border-radius:${ds.btnRadius}; font-size:8.5px; font-weight:700;">TimePad</span>
+            </div>
+            <div style="background:${t.surface}; border:1px solid ${t.border}; border-radius:${ds.radius}; padding:${large ? '14px' : '10px'};">
+              <div style="font-weight:600; font-size:${large ? '0.94rem' : '10.5px'}; margin-bottom:6px;">Скан статьи · НИОКР и налоги</div>
+              <span style="background:${ds.ui.primaryBg}; color:${ds.ui.primaryFg}; padding:3px 8px; border-radius:${ds.btnRadius}; font-size:8.5px; font-weight:600;">PDF/A</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const ALL = [...TREND_SYSTEMS, ...CLASSIC_SYSTEMS];
+    let activeGroup = 'trend';
+
+    function render() {
+      document.querySelectorAll('[data-group]').forEach(b => {
+        b.classList.toggle('is-active', b.getAttribute('data-group') === activeGroup);
+      });
+      const list = activeGroup === 'all' ? ALL : ALL.filter(s => s.group === activeGroup);
+      document.getElementById('ds-list').innerHTML = list.map(ds => `
+        <section class="ds-card">
+          <div class="ds-card__header">
+            <div>
+              <span class="ds-badge ${ds.group === 'trend' ? 'ds-badge--trend' : ''}">${ds.code}</span>
+              <h2 class="ds-title">${ds.name}</h2>
+              <p class="ds-ref">${ds.ref}</p>
+            </div>
+            <button type="button" class="btn-expand" data-open="${ds.id}">Открыть крупно во весь экран ↗</button>
+          </div>
+          <div class="ds-passport">
+            <div>
+              <div class="pass-block__lbl">Палитра (клик — копировать HEX)</div>
+              <div class="swatches">
+                ${ds.colors.map(c => `
+                  <div class="swatch-item" data-copy="${c.hex}">
+                    <div class="swatch-color" style="background:${c.hex};"></div>
+                    <span class="swatch-hex">${c.hex}</span>
+                    <span class="swatch-name">${c.name}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div>
+              <div class="pass-block__lbl">Типографика</div>
+              <div style="font-family:${ds.headingFont}; font-size:1.25rem; font-weight:700; text-transform:${ds.headingTransform}; line-height:1.15;">Экономика влияния</div>
+              <div style="font-size:0.82rem; color:#5A554E; margin-top:3px;">${ds.fontsLabel}</div>
+            </div>
+            <div>
+              <div class="pass-block__lbl">Компоненты UI</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                <span style="background:${ds.ui.accentBg}; color:${ds.ui.accentFg}; padding:6px 12px; font-size:12px; font-weight:600; border-radius:${ds.btnRadius};">Основная</span>
+                <span style="background:${ds.ui.primaryBg}; color:${ds.ui.primaryFg}; padding:6px 12px; font-size:12px; font-weight:600; border-radius:${ds.btnRadius};">Вторичная</span>
+                <span style="background:${ds.ui.badgeBg}; color:${ds.ui.badgeFg}; padding:4px 9px; font-size:11px; font-weight:700; border-radius:${ds.btnRadius};">Бейдж</span>
+              </div>
+              <div style="font-size:11px; color:#777;">Скругление: <code>${ds.radius}</code> · Кнопки: <code>${ds.btnRadius}</code></div>
+            </div>
+          </div>
+          <div class="screens-wrap">
+            <div class="screens-label">
+              <span>Живые экраны портала (${ds.code})</span>
+              <span>Главная · ЛК студента · TimePad и наука</span>
+            </div>
+            <div class="screens-grid">
+              ${ds.renderScreens ? ds.renderScreens(false) : renderClassicScreens(ds, false)}
+            </div>
+          </div>
+        </section>
+      `).join('');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('is-visible');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.remove('is-visible'), 2200);
+    }
+
+    document.addEventListener('click', (e) => {
+      const gBtn = e.target.closest('[data-group]');
+      if (gBtn) {
+        activeGroup = gBtn.getAttribute('data-group');
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const sw = e.target.closest('[data-copy]');
+      if (sw) {
+        const hex = sw.getAttribute('data-copy');
+        if (navigator.clipboard) navigator.clipboard.writeText(hex).catch(() => {});
+        showToast(`Цвет ${hex} скопирован`);
+        return;
+      }
+      const openBtn = e.target.closest('[data-open]');
+      if (openBtn) {
+        const ds = ALL.find(s => s.id === openBtn.getAttribute('data-open'));
+        if (!ds) return;
+        document.getElementById('modal-title').textContent = `${ds.code} — ${ds.name}`;
+        document.getElementById('modal-content').innerHTML = `
+          <div style="padding:24px; background:#EFECE6; display:flex; flex-direction:column; gap:20px;">
+            ${ds.renderScreens ? ds.renderScreens(true) : renderClassicScreens(ds, true)}
+          </div>
+        `;
+        document.getElementById('modal').classList.add('is-open');
+        return;
+      }
+      if (e.target.id === 'modal-close' || e.target.id === 'modal') {
+        document.getElementById('modal').classList.remove('is-open');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.getElementById('modal').classList.remove('is-open');
+    });
+
+    render();
+  </script>
+</body>
+</html>
