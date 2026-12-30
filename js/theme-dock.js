@@ -162,18 +162,26 @@
     `;
   }
 
+  function syncDockOpen() {
+    const dock = document.getElementById('theme-dock');
+    if (!dock) return;
+    dock.classList.toggle('is-open', isOpen);
+    const tab = dock.querySelector('[data-theme-toggle]');
+    if (tab) tab.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
   document.addEventListener('click', (e) => {
     const toggleBtn = e.target.closest('[data-theme-toggle]');
     if (toggleBtn) {
       isOpen = !isOpen;
-      renderDock();
+      syncDockOpen();
       return;
     }
 
     const closeBtn = e.target.closest('[data-theme-close]');
     if (closeBtn) {
       isOpen = false;
-      renderDock();
+      syncDockOpen();
       return;
     }
 
@@ -192,14 +200,14 @@
     // Close dock when clicking outside
     if (isOpen && !e.target.closest('#theme-dock')) {
       isOpen = false;
-      renderDock();
+      syncDockOpen();
     }
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isOpen) {
       isOpen = false;
-      renderDock();
+      syncDockOpen();
     }
   });
 

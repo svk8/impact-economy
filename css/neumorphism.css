@@ -242,6 +242,7 @@
 body {
   background-color: var(--t-bg);
   color: var(--t-ink);
+  overflow-x: clip;
   transition: background-color 240ms ease, color 240ms ease;
 }
 
@@ -891,15 +892,19 @@ textarea:focus {
   position: fixed;
   right: 0;
   top: 50%;
-  transform: translateY(-50%);
   z-index: 95;
   display: flex;
   align-items: center;
-  pointer-events: none;
+  transform: translate3d(274px, -50%, 0);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.theme-dock.is-open {
+  transform: translate3d(0, -50%, 0);
 }
 
 .theme-dock__tab {
-  pointer-events: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -911,14 +916,15 @@ textarea:focus {
   border: 1px solid var(--t-rim);
   border-right: none;
   box-shadow: -6px 6px 18px rgba(0, 0, 0, 0.16), -2px -2px 10px var(--t-shadow-l);
-  transition: transform 220ms var(--ease-out), box-shadow 200ms ease, background 200ms ease;
+  transition: transform 200ms var(--ease-out), box-shadow 200ms ease, background 200ms ease;
+  flex-shrink: 0;
 }
 
 [data-theme-mode="dark"] .theme-dock__tab {
   box-shadow: -8px 8px 22px rgba(0, 0, 0, 0.6), -2px -2px 10px var(--t-shadow-l);
 }
 
-.theme-dock__tab:hover {
+.theme-dock:not(.is-open) .theme-dock__tab:hover {
   transform: translateX(-3px);
 }
 
@@ -947,9 +953,7 @@ textarea:focus {
 }
 
 .theme-dock__panel {
-  pointer-events: auto;
   width: 274px;
-  max-width: calc(100vw - 44px);
   background: var(--t-bg);
   color: var(--t-ink);
   border: 1px solid var(--t-rim);
@@ -957,18 +961,14 @@ textarea:focus {
   border-radius: 22px 0 0 22px;
   padding: 16px 16px 18px;
   box-shadow: -14px 12px 34px rgba(0, 0, 0, 0.22), -4px -4px 14px var(--t-shadow-l);
-  display: none;
+  display: flex;
   flex-direction: column;
   gap: 10px;
-  animation: dockSlideIn 220ms var(--ease-out);
+  flex-shrink: 0;
 }
 
 [data-theme-mode="dark"] .theme-dock__panel {
   box-shadow: -16px 14px 40px rgba(0, 0, 0, 0.65), -3px -3px 12px var(--t-shadow-l);
-}
-
-.theme-dock.is-open .theme-dock__panel {
-  display: flex;
 }
 
 .theme-dock.is-open .theme-dock__tab {
@@ -1114,6 +1114,15 @@ textarea:focus {
   }
   .hero__panel {
     padding: 20px;
+  }
+  .theme-dock {
+    transform: translate3d(256px, -50%, 0);
+  }
+  .theme-dock.is-open {
+    transform: translate3d(0, -50%, 0);
+  }
+  .theme-dock__panel {
+    width: 256px;
   }
   .theme-dock__tab {
     padding: 10px 6px 10px 8px;
