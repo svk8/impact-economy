@@ -8,6 +8,8 @@
   const THEME_STORAGE_KEY = 'ev_portal_theme_v1';
   const TYPO_STORAGE_KEY  = 'ev_portal_typo_v1';
   const ANIM_STORAGE_KEY  = 'ev_portal_anim_v1';
+  const VIS_STORAGE_KEY   = 'ev_portal_anim_vis_v1';
+  const SPD_STORAGE_KEY   = 'ev_portal_anim_spd_v1';
 
   const THEMES = [
     {
@@ -109,6 +111,8 @@
   let currentThemeId = 'alabaster-crimson';
   let currentTypoId  = 'editorial-lora';
   let currentAnimId  = 'ripple';
+  let animVisibility = 120; // percent 0..220
+  let animSpeed      = 1.0; // multiplier 0..2.5
   let activeDockTab  = 'colors'; // 'colors' | 'typo' | 'anim'
   let isOpen = false;
 
@@ -119,6 +123,14 @@
     if (savedTypo && TYPOS.some(f => f.id === savedTypo)) currentTypoId = savedTypo;
     const savedAnim = localStorage.getItem(ANIM_STORAGE_KEY);
     if (savedAnim && ANIMS.some(a => a.id === savedAnim)) currentAnimId = savedAnim;
+    const savedVis = localStorage.getItem(VIS_STORAGE_KEY);
+    if (savedVis !== null && !Number.isNaN(Number(savedVis))) {
+      animVisibility = Math.max(0, Math.min(220, Number(savedVis)));
+    }
+    const savedSpd = localStorage.getItem(SPD_STORAGE_KEY);
+    if (savedSpd !== null && !Number.isNaN(Number(savedSpd))) {
+      animSpeed = Math.max(0, Math.min(2.5, Number(savedSpd)));
+    }
   } catch (e) {}
 
   function getActiveTheme() {
@@ -161,6 +173,12 @@
   };
   window.IPV.getHeroAnim = function () {
     return currentAnimId;
+  };
+  window.IPV.getHeroAnimSettings = function () {
+    return {
+      visibility: animVisibility / 100,
+      speed: animSpeed
+    };
   };
   window.IPV.setTheme    = applyTheme;
   window.IPV.setTypo     = applyTypo;
@@ -222,7 +240,24 @@
           </div>
           <span class="theme-option__check" aria-hidden="true">✓</span>
         </button>
-      `).join('');
+      `).join('') + `
+        <div class="theme-dock__sliders">
+          <div class="theme-slider-row">
+            <div class="theme-slider-row__head">
+              <span>${lang === 'ru' ? 'Видимость' : 'Visibility'}</span>
+              <span class="theme-slider-row__val" id="anim-vis-val">${animVisibility}%</span>
+            </div>
+            <input type="range" class="theme-range" data-anim-vis min="0" max="220" step="10" value="${animVisibility}" aria-label="${lang === 'ru' ? 'Видимость анимации' : 'Animation visibility'}">
+          </div>
+          <div class="theme-slider-row">
+            <div class="theme-slider-row__head">
+              <span>${lang === 'ru' ? 'Скорость' : 'Speed'}</span>
+              <span class="theme-slider-row__val" id="anim-spd-val">${animSpeed.toFixed(1)}×</span>
+            </div>
+            <input type="range" class="theme-range" data-anim-spd min="0" max="2.5" step="0.1" value="${animSpeed.toFixed(1)}" aria-label="${lang === 'ru' ? 'Скорость анимации' : 'Animation speed'}">
+          </div>
+        </div>
+      `;
     }
 
     dock.classList.toggle('is-open', isOpen);
@@ -318,6 +353,23 @@
     if (isOpen && !e.target.closest('#theme-dock')) {
       isOpen = false;
       syncDockOpen();
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    if (e.target.matches('[data-anim-vis]')) {
+      animVisibility = Math.max(0, Math.min(220, Number(e.target.value)));
+      const out = document.getElementById('anim-vis-val');
+      if (out) out.textContent = `${animVisibility}%`;
+      try { localStorage.setItem(VIS_STORAGE_KEY, String(animVisibility)); } catch (err) {}
+      return;
+    }
+    if (e.target.matches('[data-anim-spd]')) {
+      animSpeed = Math.max(0, Math.min(2.5, Number(e.target.value)));
+      const out = document.getElementById('anim-spd-val');
+      if (out) out.textContent = `${animSpeed.toFixed(1)}×`;
+      try { localStorage.setItem(SPD_STORAGE_KEY, String(animSpeed)); } catch (err) {}
+      return;
     }
   });
 

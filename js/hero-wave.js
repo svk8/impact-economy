@@ -26,15 +26,20 @@
     return (window.IPV.getHeroAnim && window.IPV.getHeroAnim()) || 'ripple';
   }
 
+  function getAnimSettings() {
+    const s = window.IPV.getHeroAnimSettings && window.IPV.getHeroAnimSettings();
+    return s || { visibility: 1.2, speed: 1.0 };
+  }
+
   /* ------------------------------------------------------------------------
      VARIANT 1: RESONANCE — Architectural Concentric Ripples of Influence
      ------------------------------------------------------------------------ */
-  function renderRipple(ctx, t, ptr, W, H, dpr, pal) {
+  function renderRipple(ctx, t, ptr, W, H, dpr, pal, vis) {
     const isNarrow = W / dpr < 760;
     const cx = W * (isNarrow ? 0.52 : 0.64) + (ptr.x - 0.5) * 34 * dpr;
     const cy = H * (isNarrow ? 0.34 : 0.50) + (ptr.y - 0.5) * 26 * dpr;
     const maxR = Math.hypot(W, H) * (isNarrow ? 0.72 : 0.58);
-    const boost = pal.isDark ? 1.35 : 1.0;
+    const boost = (pal.isDark ? 1.35 : 1.0) * vis;
 
     // Very subtle radial atmospheric glow at impact origin
     const glow = ctx.createRadialGradient(cx, cy, 4 * dpr, cx, cy, maxR * 0.52);
@@ -114,9 +119,9 @@
   /* ------------------------------------------------------------------------
      VARIANT 2: GUILLOCHE — Fine Engraved Isolines / Field of Influence
      ------------------------------------------------------------------------ */
-  function renderGuilloche(ctx, t, ptr, W, H, dpr, pal) {
+  function renderGuilloche(ctx, t, ptr, W, H, dpr, pal, vis) {
     const lines = W / dpr < 760 ? 14 : 20;
-    const boost = pal.isDark ? 1.38 : 1.0;
+    const boost = (pal.isDark ? 1.38 : 1.0) * vis;
     const stepX = Math.max(14, Math.floor(W / 68));
 
     // Gentle ambient tint on right side
@@ -202,8 +207,8 @@
     return { nodes, pulses };
   }
 
-  function renderConstellation(ctx, t, ptr, W, H, dpr, pal, net) {
-    const boost = pal.isDark ? 1.35 : 1.0;
+  function renderConstellation(ctx, t, ptr, W, H, dpr, pal, net, vis) {
+    const boost = (pal.isDark ? 1.35 : 1.0) * vis;
     const pts = net.nodes.map(n => {
       const ox = Math.sin(t * 0.32 + n.phaseX) * n.amp * W;
       const oy = Math.cos(t * 0.28 + n.phaseY) * n.amp * H;
@@ -360,10 +365,21 @@
     hero.addEventListener('touchmove', onTouchMove, { passive: true });
     hero.addEventListener('pointerleave', onLeave, { passive: true });
 
-    const start = performance.now();
+    let lastNow = performance.now();
+    let simTime = reducedMotion ? 4.2 : 0;
 
     function frame(now) {
-      const elapsed = reducedMotion ? 4.2 : (now - start) * 0.001;
+      const dt = Math.min(0.1, Math.max(0, (now - lastNow) * 0.001));
+      lastNow = now;
+
+      const settings = getAnimSettings();
+      const vis = Math.max(0, Math.min(2.5, settings.visibility));
+      const spd = Math.max(0, Math.min(3.0, settings.speed));
+
+      if (!reducedMotion) {
+        simTime += dt * spd;
+      }
+
       smoothPtr.x += (targetPtr.x - smoothPtr.x) * 0.05;
       smoothPtr.y += (targetPtr.y - smoothPtr.y) * 0.05;
 
@@ -372,17 +388,17 @@
       canvas.setAttribute('data-anim', mode);
 
       ctx.clearRect(0, 0, W, H);
-      if (mode === 'guilloche') {
-        renderGuilloche(ctx, elapsed, smoothPtr, W, H, dpr, pal);
-      } else if (mode === 'constellation') {
-        renderConstellation(ctx, elapsed, smoothPtr, W, H, dpr, pal, netState);
-      } else {
-        renderRipple(ctx, elapsed, smoothPtr, W, H, dpr, pal);
+      if (vis > 0.005) {
+        if (mode === 'guilloche') {
+          renderGuilloche(ctx, simTime, smoothPtr, W, H, dpr, pal, vis);
+        } else if (mode === 'constellation') {
+          renderConstellation(ctx, simTime, smoothPtr, W, H, dpr, pal, netState, vis);
+        } else {
+          renderRipple(ctx, simTime, smoothPtr, W, H, dpr, pal, vis);
+        }
       }
 
-      if (!reducedMotion) {
-        rafId = requestAnimationFrame(frame);
-      }
+      rafId = requestAnimationFrame(frame);
     }
 
     rafId = requestAnimationFrame(frame);
