@@ -1,11 +1,13 @@
 /* ==========================================================================
-   5 Neumorphism 2.0 Color Schemes + Floating Right-Edge Side Tab Dock
+   5 Neumorphism 2.0 Color Schemes + 5 Curated Typography Pairings
+   Floating Right-Edge Side Tab Dock with Smooth Slide-Out Drawer
    Synced with 3D WebGL Hero Wave & RU/EN Portal Language
    ========================================================================== */
 (function () {
   window.IPV = window.IPV || {};
 
-  const STORAGE_KEY = 'ev_portal_theme_v1';
+  const THEME_STORAGE_KEY = 'ev_portal_theme_v1';
+  const TYPO_STORAGE_KEY  = 'ev_portal_typo_v1';
 
   const THEMES = [
     {
@@ -80,27 +82,72 @@
     }
   ];
 
-  let currentId = 'alabaster-crimson';
+  const TYPOS = [
+    {
+      id: 'editorial-lora',
+      name: { ru: 'Академическая классика', en: 'Academic Editorial' },
+      sub:  'Lora + Inter',
+      sampleFont: "'Lora', Georgia, serif"
+    },
+    {
+      id: 'diplomatic-playfair',
+      name: { ru: 'Дипломатический стиль', en: 'Diplomatic Serif' },
+      sub:  'Playfair Display + Manrope',
+      sampleFont: "'Playfair Display', Georgia, serif"
+    },
+    {
+      id: 'swiss-manrope',
+      name: { ru: 'Швейцарский модерн', en: 'Swiss Modernist' },
+      sub:  'Manrope + Golos Text',
+      sampleFont: "'Manrope', sans-serif"
+    },
+    {
+      id: 'sculptural-cormorant',
+      name: { ru: 'Музейная эстетика', en: 'Sculptural Gallery' },
+      sub:  'Cormorant Garamond + Onest',
+      sampleFont: "'Cormorant Garamond', Georgia, serif"
+    },
+    {
+      id: 'neo-unbounded',
+      name: { ru: 'Нео-геометрия / Техно', en: 'Neo-Geometric Tech' },
+      sub:  'Unbounded + IBM Plex Sans',
+      sampleFont: "'Unbounded', sans-serif"
+    }
+  ];
+
+  let currentThemeId = 'alabaster-crimson';
+  let currentTypoId  = 'editorial-lora';
+  let activeDockTab  = 'colors'; // 'colors' | 'typo'
   let isOpen = false;
 
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && THEMES.some(t => t.id === saved)) {
-      currentId = saved;
-    }
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (savedTheme && THEMES.some(t => t.id === savedTheme)) currentThemeId = savedTheme;
+    const savedTypo = localStorage.getItem(TYPO_STORAGE_KEY);
+    if (savedTypo && TYPOS.some(f => f.id === savedTypo)) currentTypoId = savedTypo;
   } catch (e) {}
 
   function getActiveTheme() {
-    return THEMES.find(t => t.id === currentId) || THEMES[0];
+    return THEMES.find(t => t.id === currentThemeId) || THEMES[0];
   }
 
   function applyTheme(id, persist = true) {
     const theme = THEMES.find(t => t.id === id) || THEMES[0];
-    currentId = theme.id;
+    currentThemeId = theme.id;
     document.documentElement.setAttribute('data-theme', theme.id);
     document.documentElement.setAttribute('data-theme-mode', theme.mode);
     if (persist) {
-      try { localStorage.setItem(STORAGE_KEY, theme.id); } catch (e) {}
+      try { localStorage.setItem(THEME_STORAGE_KEY, theme.id); } catch (e) {}
+    }
+    renderDock();
+  }
+
+  function applyTypo(id, persist = true) {
+    const typo = TYPOS.find(f => f.id === id) || TYPOS[0];
+    currentTypoId = typo.id;
+    document.documentElement.setAttribute('data-typo', typo.id);
+    if (persist) {
+      try { localStorage.setItem(TYPO_STORAGE_KEY, typo.id); } catch (e) {}
     }
     renderDock();
   }
@@ -108,8 +155,8 @@
   window.IPV.getWavePalette = function () {
     return getActiveTheme().wave;
   };
-
   window.IPV.setTheme = applyTheme;
+  window.IPV.setTypo  = applyTypo;
 
   function renderDock() {
     let dock = document.getElementById('theme-dock');
@@ -117,46 +164,72 @@
       dock = document.createElement('aside');
       dock.id = 'theme-dock';
       dock.className = 'theme-dock';
-      dock.setAttribute('aria-label', 'Выбор цветовой схемы');
+      dock.setAttribute('aria-label', 'Выбор цветовой схемы и типографики');
       document.body.appendChild(dock);
     }
 
     const lang = (window.IPV.state && window.IPV.state.lang === 'en') ? 'en' : 'ru';
     const active = getActiveTheme();
 
+    const listHtml = activeDockTab === 'colors'
+      ? THEMES.map(t => `
+          <button type="button" class="theme-option ${t.id === currentThemeId ? 'is-active' : ''}" data-theme-pick="${t.id}">
+            <div class="theme-option__left">
+              <div class="theme-option__swatches" aria-hidden="true">
+                <span class="theme-option__swatch" style="background:${t.swatches[0]}"></span>
+                <span class="theme-option__swatch" style="background:${t.swatches[1]}"></span>
+                <span class="theme-option__swatch" style="background:${t.swatches[2]}"></span>
+              </div>
+              <div>
+                <div class="theme-option__name">${t.name[lang]}</div>
+                <div class="theme-option__sub">${t.sub[lang]}</div>
+              </div>
+            </div>
+            <span class="theme-option__check" aria-hidden="true">✓</span>
+          </button>
+        `).join('')
+      : TYPOS.map(f => `
+          <button type="button" class="theme-option ${f.id === currentTypoId ? 'is-active' : ''}" data-typo-pick="${f.id}">
+            <div class="theme-option__left">
+              <span class="theme-option__glyph" style="font-family:${f.sampleFont};" aria-hidden="true">Аа</span>
+              <div>
+                <div class="theme-option__name">${f.name[lang]}</div>
+                <div class="theme-option__sub">${f.sub}</div>
+              </div>
+            </div>
+            <span class="theme-option__check" aria-hidden="true">✓</span>
+          </button>
+        `).join('');
+
     dock.classList.toggle('is-open', isOpen);
     dock.innerHTML = `
-      <button type="button" class="theme-dock__tab" data-theme-toggle aria-expanded="${isOpen ? 'true' : 'false'}" title="${lang === 'ru' ? 'Цветовые схемы портала' : 'Portal color schemes'}">
+      <button type="button" class="theme-dock__tab" data-theme-toggle aria-expanded="${isOpen ? 'true' : 'false'}" title="${lang === 'ru' ? 'Цветовые схемы и типографика' : 'Color schemes & typography'}">
         <span class="theme-dock__dots" aria-hidden="true">
           <span class="theme-dock__dot" style="background:${active.swatches[1]}"></span>
           <span class="theme-dock__dot" style="background:${active.swatches[2]}"></span>
           <span class="theme-dock__dot" style="background:${active.swatches[0]}"></span>
         </span>
-        <span class="theme-dock__label">${lang === 'ru' ? 'Палитра' : 'Themes'}</span>
+        <span class="theme-dock__aa" aria-hidden="true">Аа</span>
+        <span class="theme-dock__label">${lang === 'ru' ? 'Стиль' : 'Style'}</span>
       </button>
 
-      <div class="theme-dock__panel" role="dialog" aria-label="${lang === 'ru' ? 'Цветовые схемы' : 'Color schemes'}">
+      <div class="theme-dock__panel" role="dialog" aria-label="${lang === 'ru' ? 'Настройка стиля' : 'Style switcher'}">
         <div class="theme-dock__head">
-          <span class="theme-dock__title">${lang === 'ru' ? '5 цветовых схем' : '5 Color Schemes'}</span>
+          <span class="theme-dock__title">${lang === 'ru' ? 'Стиль портала' : 'Portal Style'}</span>
           <button type="button" class="theme-dock__close" data-theme-close aria-label="${lang === 'ru' ? 'Закрыть' : 'Close'}">×</button>
         </div>
+
+        <div class="theme-dock__seg" role="tablist">
+          <button type="button" role="tab" aria-selected="${activeDockTab === 'colors'}" class="theme-dock__seg-btn ${activeDockTab === 'colors' ? 'is-active' : ''}" data-dock-tab="colors">
+            ${lang === 'ru' ? 'Цвета (5)' : 'Colors (5)'}
+          </button>
+          <button type="button" role="tab" aria-selected="${activeDockTab === 'typo'}" class="theme-dock__seg-btn ${activeDockTab === 'typo' ? 'is-active' : ''}" data-dock-tab="typo">
+            ${lang === 'ru' ? 'Шрифт (5)' : 'Fonts (5)'}
+          </button>
+        </div>
+
         <div class="theme-dock__list">
-          ${THEMES.map(t => `
-            <button type="button" class="theme-option ${t.id === currentId ? 'is-active' : ''}" data-theme-pick="${t.id}">
-              <div class="theme-option__left">
-                <div class="theme-option__swatches" aria-hidden="true">
-                  <span class="theme-option__swatch" style="background:${t.swatches[0]}"></span>
-                  <span class="theme-option__swatch" style="background:${t.swatches[1]}"></span>
-                  <span class="theme-option__swatch" style="background:${t.swatches[2]}"></span>
-                </div>
-                <div>
-                  <div class="theme-option__name">${t.name[lang]}</div>
-                  <div class="theme-option__sub">${t.sub[lang]}</div>
-                </div>
-              </div>
-              <span class="theme-option__check" aria-hidden="true">✓</span>
-            </button>
-          `).join('')}
+          ${listHtml}
         </div>
       </div>
     `;
@@ -185,19 +258,30 @@
       return;
     }
 
-    const pickBtn = e.target.closest('[data-theme-pick]');
-    if (pickBtn) {
-      applyTheme(pickBtn.getAttribute('data-theme-pick'), true);
+    const segBtn = e.target.closest('[data-dock-tab]');
+    if (segBtn) {
+      activeDockTab = segBtn.getAttribute('data-dock-tab');
+      renderDock();
       return;
     }
 
-    // Re-sync dock language when user clicks RU/EN toggle
+    const pickTheme = e.target.closest('[data-theme-pick]');
+    if (pickTheme) {
+      applyTheme(pickTheme.getAttribute('data-theme-pick'), true);
+      return;
+    }
+
+    const pickTypo = e.target.closest('[data-typo-pick]');
+    if (pickTypo) {
+      applyTypo(pickTypo.getAttribute('data-typo-pick'), true);
+      return;
+    }
+
     if (e.target.closest('[data-action="set-lang"]')) {
       setTimeout(renderDock, 0);
       return;
     }
 
-    // Close dock when clicking outside
     if (isOpen && !e.target.closest('#theme-dock')) {
       isOpen = false;
       syncDockOpen();
@@ -211,6 +295,7 @@
     }
   });
 
-  // Apply saved theme immediately before paint
-  applyTheme(currentId, false);
+  // Apply saved preferences immediately before first paint
+  document.documentElement.setAttribute('data-typo', currentTypoId);
+  applyTheme(currentThemeId, false);
 })();

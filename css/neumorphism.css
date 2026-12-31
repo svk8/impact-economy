@@ -238,10 +238,58 @@
   --status-danger-fg:  #FCA5A5;
 }
 
+/* ======================== 5 TYPOGRAPHY PRESETS ======================== */
+:root,
+[data-typo="editorial-lora"] {
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --typo-h-weight: 600;
+  --typo-h-track: -0.015em;
+  --typo-h-lh: 1.16;
+  --typo-hero-size: clamp(2.1rem, 3.6vw, 3rem);
+}
+
+[data-typo="diplomatic-playfair"] {
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans:  'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --typo-h-weight: 700;
+  --typo-h-track: -0.012em;
+  --typo-h-lh: 1.14;
+  --typo-hero-size: clamp(2.15rem, 3.7vw, 3.1rem);
+}
+
+[data-typo="swiss-manrope"] {
+  --font-serif: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans:  'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+  --typo-h-weight: 800;
+  --typo-h-track: -0.032em;
+  --typo-h-lh: 1.12;
+  --typo-hero-size: clamp(2.05rem, 3.5vw, 2.95rem);
+}
+
+[data-typo="sculptural-cormorant"] {
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans:  'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+  --typo-h-weight: 700;
+  --typo-h-track: -0.008em;
+  --typo-h-lh: 1.07;
+  --typo-hero-size: clamp(2.45rem, 4.2vw, 3.55rem);
+}
+
+[data-typo="neo-unbounded"] {
+  --font-serif: 'Unbounded', 'Manrope', sans-serif;
+  --font-sans:  'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --typo-h-weight: 600;
+  --typo-h-track: -0.025em;
+  --typo-h-lh: 1.18;
+  --typo-hero-size: clamp(1.68rem, 2.85vw, 2.42rem);
+}
+
 /* ======================== GLOBAL BASE & TYPOGRAPHY ======================== */
 body {
   background-color: var(--t-bg);
   color: var(--t-ink);
+  font-family: var(--font-sans);
   overflow-x: clip;
   transition: background-color 240ms ease, color 240ms ease;
 }
@@ -252,6 +300,28 @@ h1, h2, h3, h4,
 .card__title,
 .org-node__title {
   color: var(--t-ink);
+  font-family: var(--font-serif);
+  font-weight: var(--typo-h-weight);
+  letter-spacing: var(--typo-h-track);
+}
+
+.hero__title {
+  font-size: var(--typo-hero-size);
+  line-height: var(--typo-h-lh);
+}
+
+[data-typo="neo-unbounded"] .brand__name {
+  font-size: 0.84rem;
+}
+
+[data-typo="neo-unbounded"] .section-title,
+[data-typo="neo-unbounded"] .page-banner h1 {
+  font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+}
+
+[data-typo="sculptural-cormorant"] .section-title,
+[data-typo="sculptural-cormorant"] .page-banner h1 {
+  font-size: clamp(2rem, 3vw, 2.55rem);
 }
 
 .section-lead,
@@ -983,6 +1053,63 @@ textarea:focus {
   gap: 8px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--t-divider);
+}
+
+.theme-dock__seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 13px;
+  background: var(--t-bg);
+  box-shadow: var(--neu-in-sm);
+}
+
+.theme-dock__seg-btn {
+  padding: 7px 8px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--t-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all 180ms var(--ease-out);
+  white-space: nowrap;
+}
+
+.theme-dock__seg-btn:hover {
+  color: var(--t-ink);
+}
+
+.theme-dock__seg-btn.is-active {
+  background: var(--t-bg);
+  color: var(--t-accent);
+  font-weight: 700;
+  border-color: var(--t-rim);
+  box-shadow: var(--neu-out-xs);
+}
+
+.theme-option__glyph {
+  width: 36px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--t-bg);
+  box-shadow: var(--neu-in-sm);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--t-accent);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.theme-dock__aa {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--t-accent);
+  line-height: 1;
 }
 
 .theme-dock__title {
