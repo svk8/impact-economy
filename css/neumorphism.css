@@ -1058,11 +1058,15 @@ textarea:focus {
 .theme-dock__seg {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  gap: 5px;
   padding: 4px;
   border-radius: 13px;
   background: var(--t-bg);
   box-shadow: var(--neu-in-sm);
+}
+
+.theme-dock__seg--3 {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .theme-dock__seg-btn {

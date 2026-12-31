@@ -26,7 +26,7 @@
       navPartners: 'Партнёрам',
       openCabinet: 'Личный кабинет',
 
-      heroEyebrow: 'Автономная некоммерческая организация · Think Tank',
+      heroEyebrow: 'Автономная некоммерческая организация',
       heroTitle: 'Управление проектами влияния: образование, наука и партнёрство',
       heroLead: 'Объединяем академическую школу МГИМО и вузов-партнёров, прикладные научные исследования для корпораций и цифровое сообщество лидеров устойчивого развития.',
       heroCtaStudent: 'Войти в ЛК студента',
@@ -187,7 +187,7 @@
       navPartners: 'For Partners',
       openCabinet: 'Portal Sign-In',
 
-      heroEyebrow: 'Autonomous Non-Profit Organization · Think Tank',
+      heroEyebrow: 'Autonomous Non-Profit Organization',
       heroTitle: 'Impact Project Management: Education, Research & Partnerships',
       heroLead: 'Bridging the academic excellence of MGIMO and partner universities with applied corporate research, tax-deductible impact programs, and an international community.',
       heroCtaStudent: 'Open Student Portal',

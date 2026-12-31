@@ -1,285 +1,301 @@
 /* ==========================================================================
-   3D Sculptural Pleated Crimson Ribbon Wave — Native WebGL GLSL Engine
-   With automatic mobile optimization (60fps), touch/pointer physics,
-   SPA mount/unmount cleanup, and 2D Canvas fallback.
+   3 Dignified, Restrained Hero Impact Animations — HiDPI 60fps Engine
+   Modes:
+     1. 'ripple'        — Резонанс влияния (Architectural concentric waves)
+     2. 'guilloche'     — Изолинии / Гильош (Fine engraved harmonic field)
+     3. 'constellation' — Сеть влияния (Quiet institutional graph + pulses)
+   Synced dynamically with all 5 Neumorphism 2.0 color schemes, smooth pointer
+   response, prefers-reduced-motion, and clean SPA mount/unmount.
    ========================================================================== */
 (function () {
   window.IPV = window.IPV || {};
 
   let activeCleanup = null;
 
-  const VERT_SRC = `
-    precision highp float;
-    attribute vec2 aPos;
-    uniform float uTime;
-    uniform vec2 uPointer;
-    uniform float uScroll;
-    uniform float uLayer;
-    uniform float uAspect;
-
-    varying vec2 vUv;
-    varying vec3 vNormal;
-    varying float vDepth;
-    varying float vLayer;
-
-    vec3 ribbonPoint(vec2 uv, float t, float layer) {
-      float span = max(2.75, uAspect * 1.48);
-      float x = (uv.x - 0.5) * span;
-      float phase = layer * 1.75;
-      float speed = 0.58 + layer * 0.09;
-
-      // Primary sweeping sculptural S-curve across hero
-      float wave1 = sin(x * 1.25 - t * speed + phase) * 0.38;
-      float wave2 = cos(x * 2.35 + t * (speed * 0.68) - phase) * 0.16;
-      float diag  = (uv.x - 0.5) * (0.48 - layer * 0.22);
-
-      // Interactive pointer / touch ripple attraction
-      float dx = (uv.x * 2.0 - 1.0) - uPointer.x;
-      float influence = exp(-dx * dx * 2.4);
-      float ptrPull = uPointer.y * 0.28 * influence;
-
-      // Twist angle along the ribbon length (sculptural pleated silk fold)
-      float twist = sin(x * 1.18 - t * 0.44 + phase) * 0.92 + (uv.x - 0.5) * 1.05 + uScroll * 0.45;
-      float halfW = (0.38 + 0.09 * sin(uv.x * 3.14159)) * (1.0 - layer * 0.10);
-      float v = (uv.y - 0.5) * 2.0;
-
-      // Fine physical pleating relief across ribbon width
-      float pleat = sin(uv.y * 84.0) * 0.015;
-
-      float yCenter = wave1 + wave2 + diag - 0.04 + (layer - 1.0) * 0.22 + ptrPull;
-      float y = yCenter + v * halfW * cos(twist) + pleat * sin(twist);
-      float z = -0.25 - layer * 0.32 + v * halfW * sin(twist) * 0.78 + cos(x * 1.4 - t * 0.52 + phase) * 0.24 + pleat * cos(twist);
-
-      return vec3(x, y, z);
-    }
-
-    void main() {
-      vUv = aPos;
-      vLayer = uLayer;
-      float eps = 0.012;
-      vec3 p  = ribbonPoint(aPos, uTime, uLayer);
-      vec3 px = ribbonPoint(aPos + vec2(eps, 0.0), uTime, uLayer);
-      vec3 py = ribbonPoint(aPos + vec2(0.0, eps), uTime, uLayer);
-
-      vec3 norm = normalize(cross(px - p, py - p));
-      vNormal = norm;
-      vDepth = p.z;
-
-      // Gentle perspective projection normalized by viewport aspect ratio
-      float fov = 1.95;
-      float zDist = 2.30 - p.z;
-      vec2 proj = vec2(p.x / max(uAspect * 0.78, 0.65), p.y) * (fov / zDist);
-      gl_Position = vec4(proj, clamp(-p.z * 0.18, -0.9, 0.9), 1.0);
-    }
-  `;
-
-  const FRAG_SRC = `
-    #ifdef GL_FRAGMENT_PRECISION_HIGH
-      precision highp float;
-    #else
-      precision mediump float;
-    #endif
-
-    varying vec2 vUv;
-    varying vec3 vNormal;
-    varying float vDepth;
-    varying float vLayer;
-
-    uniform vec3 uColDeep;
-    uniform vec3 uColCore;
-    uniform vec3 uColBright;
-    uniform vec3 uColRim;
-
-    void main() {
-      vec3 n = normalize(vNormal);
-      if (!gl_FrontFacing) n = -n;
-
-      // Sculptural parallel ribbing (pleated silk texture)
-      float ribs = sin(vUv.y * 138.0) * 0.5 + 0.5;
-      float fineRibs = sin(vUv.y * 276.0 + 0.6) * 0.5 + 0.5;
-      float pleatShade = mix(0.72, 1.18, ribs * 0.74 + fineRibs * 0.26);
-
-      // Studio 3-point lighting
-      vec3 lightDir1 = normalize(vec3(0.45, 0.72, 0.88));
-      vec3 lightDir2 = normalize(vec3(-0.72, -0.35, 0.58));
-      vec3 viewDir   = vec3(0.0, 0.0, 1.0);
-
-      float diff1 = max(dot(n, lightDir1), 0.0);
-      float diff2 = max(dot(n, lightDir2), 0.0);
-      vec3 halfVec = normalize(lightDir1 + viewDir);
-      float spec = pow(max(dot(n, halfVec), 0.0), 20.0);
-      float fresnel = pow(1.0 - max(dot(n, viewDir), 0.0), 2.2);
-
-      // Dynamic theme-synced silk palette
-      vec3 col = mix(uColDeep, uColCore, clamp(diff1 * 0.86 + 0.24, 0.0, 1.0));
-      col = mix(col, uColBright, pow(diff1, 1.65) * 0.62 + diff2 * 0.20);
-      col *= pleatShade;
-      col += uColRim * (spec * 0.42 + fresnel * 0.26);
-
-      // Soft edge taper along ribbon width & ends
-      float edgeY = smoothstep(0.0, 0.045, vUv.y) * smoothstep(1.0, 0.955, vUv.y);
-      float edgeX = smoothstep(0.0, 0.06, vUv.x) * smoothstep(1.0, 0.94, vUv.x);
-      float layerAlpha = (vLayer < 0.5) ? 0.94 : (vLayer < 1.5 ? 0.80 : 0.64);
-
-      gl_FragColor = vec4(col, edgeY * edgeX * layerAlpha);
-    }
-  `;
-
-  function compileShader(gl, type, src) {
-    const sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      gl.deleteShader(sh);
-      return null;
-    }
-    return sh;
-  }
-
-  function buildMesh(segX, segY) {
-    const verts = [];
-    const indices = [];
-    for (let j = 0; j <= segY; j++) {
-      const v = j / segY;
-      for (let i = 0; i <= segX; i++) {
-        const u = i / segX;
-        verts.push(u, v);
-      }
-    }
-    const stride = segX + 1;
-    for (let j = 0; j < segY; j++) {
-      for (let i = 0; i < segX; i++) {
-        const a = j * stride + i;
-        const b = a + 1;
-        const c = a + stride;
-        const d = c + 1;
-        indices.push(a, b, c, b, d, c);
-      }
-    }
-    return {
-      verts: new Float32Array(verts),
-      indices: new Uint16Array(indices)
+  function getPalette() {
+    const pal = window.IPV.getMotionPalette && window.IPV.getMotionPalette();
+    return pal || {
+      accent: '198, 29, 18',
+      gold:   '176, 134, 59',
+      ink:    '24, 23, 22',
+      isDark: false
     };
   }
 
-  function initWebGL(canvas) {
-    const gl = canvas.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'high-performance' })
-            || canvas.getContext('experimental-webgl', { alpha: true, antialias: true });
-    if (!gl) return null;
+  function getMode() {
+    return (window.IPV.getHeroAnim && window.IPV.getHeroAnim()) || 'ripple';
+  }
 
-    const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
-    const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC);
-    if (!vs || !fs) return null;
+  /* ------------------------------------------------------------------------
+     VARIANT 1: RESONANCE — Architectural Concentric Ripples of Influence
+     ------------------------------------------------------------------------ */
+  function renderRipple(ctx, t, ptr, W, H, dpr, pal) {
+    const isNarrow = W / dpr < 760;
+    const cx = W * (isNarrow ? 0.52 : 0.64) + (ptr.x - 0.5) * 34 * dpr;
+    const cy = H * (isNarrow ? 0.34 : 0.50) + (ptr.y - 0.5) * 26 * dpr;
+    const maxR = Math.hypot(W, H) * (isNarrow ? 0.72 : 0.58);
+    const boost = pal.isDark ? 1.35 : 1.0;
 
-    const prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+    // Very subtle radial atmospheric glow at impact origin
+    const glow = ctx.createRadialGradient(cx, cy, 4 * dpr, cx, cy, maxR * 0.52);
+    glow.addColorStop(0, `rgba(${pal.accent}, ${0.095 * boost})`);
+    glow.addColorStop(0.5, `rgba(${pal.gold}, ${0.035 * boost})`);
+    glow.addColorStop(1, `rgba(${pal.accent}, 0)`);
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
 
-    const isMobile = window.innerWidth < 768;
-    const mesh = buildMesh(isMobile ? 76 : 128, isMobile ? 22 : 34);
+    // Subtle architectural crosshair & precision axes
+    ctx.save();
+    ctx.strokeStyle = `rgba(${pal.ink}, ${pal.isDark ? 0.06 : 0.045})`;
+    ctx.lineWidth = 1 * dpr;
+    ctx.setLineDash([4 * dpr, 8 * dpr]);
+    ctx.beginPath();
+    ctx.moveTo(cx - maxR * 0.85, cy);
+    ctx.lineTo(cx + maxR * 0.85, cy);
+    ctx.moveTo(cx, cy - maxR * 0.85);
+    ctx.lineTo(cx, cy + maxR * 0.85);
+    ctx.stroke();
+    ctx.restore();
 
-    const vbo = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-    gl.bufferData(gl.ARRAY_BUFFER, mesh.verts, gl.STATIC_DRAW);
+    // 7 slow, dignified expanding concentric resonance rings
+    const ringCount = 7;
+    const cycle = 14.0; // calm, stately 14-second expansion
+    for (let i = 0; i < ringCount; i++) {
+      const p = ((t / cycle) + i / ringCount) % 1;
+      const eased = 1 - Math.pow(1 - p, 1.55);
+      const r = 26 * dpr + eased * maxR;
+      const fade = Math.sin(p * Math.PI);
+      const alpha = fade * (i % 2 === 0 ? 0.24 : 0.14) * boost;
 
-    const ibo = gl.createBuffer();
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.indices, gl.STATIC_DRAW);
+      // Slightly elliptical perspective ring
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1.16, 0.88);
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.strokeStyle = i % 3 === 0
+        ? `rgba(${pal.gold}, ${alpha * 0.95})`
+        : `rgba(${pal.accent}, ${alpha})`;
+      ctx.lineWidth = (i % 2 === 0 ? 1.25 : 0.85) * dpr;
+      ctx.stroke();
 
-    const loc = {
-      aPos: gl.getAttribLocation(prog, 'aPos'),
-      uTime: gl.getUniformLocation(prog, 'uTime'),
-      uPointer: gl.getUniformLocation(prog, 'uPointer'),
-      uScroll: gl.getUniformLocation(prog, 'uScroll'),
-      uLayer: gl.getUniformLocation(prog, 'uLayer'),
-      uAspect: gl.getUniformLocation(prog, 'uAspect'),
-      uColDeep: gl.getUniformLocation(prog, 'uColDeep'),
-      uColCore: gl.getUniformLocation(prog, 'uColCore'),
-      uColBright: gl.getUniformLocation(prog, 'uColBright'),
-      uColRim: gl.getUniformLocation(prog, 'uColRim')
-    };
+      // Delicate orbiting impact node along selected rings
+      if (i % 2 === 0 && fade > 0.12) {
+        const ang = t * (0.09 + i * 0.015) * (i % 4 === 0 ? 1 : -1) + i * 1.45;
+        const nx = Math.cos(ang) * r;
+        const ny = Math.sin(ang) * r;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 3.0 * dpr, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${pal.accent}, ${fade * 0.55 * boost})`;
+        ctx.fill();
 
-    gl.useProgram(prog);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    gl.disable(gl.DEPTH_TEST);
+        ctx.beginPath();
+        ctx.arc(nx, ny, 7.5 * dpr, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${pal.accent}, ${fade * 0.22 * boost})`;
+        ctx.lineWidth = 0.9 * dpr;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
 
-    return {
-      render(time, pointer, scrollNorm, width, height) {
-        gl.viewport(0, 0, width, height);
-        gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT);
+    // Core harmonic emblem dot at origin
+    ctx.beginPath();
+    ctx.arc(cx, cy, 4.2 * dpr, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${pal.accent}, ${0.52 * boost})`;
+    ctx.fill();
 
-        gl.useProgram(prog);
-        gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-        gl.enableVertexAttribArray(loc.aPos);
-        gl.vertexAttribPointer(loc.aPos, 2, gl.FLOAT, false, 0, 0);
-        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+    ctx.beginPath();
+    ctx.arc(cx, cy, 14 * dpr + Math.sin(t * 1.2) * 2.5 * dpr, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(${pal.gold}, ${0.32 * boost})`;
+    ctx.lineWidth = 1.0 * dpr;
+    ctx.stroke();
+  }
 
-        gl.uniform1f(loc.uTime, time);
-        gl.uniform2f(loc.uPointer, pointer.x, pointer.y);
-        gl.uniform1f(loc.uScroll, scrollNorm);
-        gl.uniform1f(loc.uAspect, width / Math.max(height, 1));
+  /* ------------------------------------------------------------------------
+     VARIANT 2: GUILLOCHE — Fine Engraved Isolines / Field of Influence
+     ------------------------------------------------------------------------ */
+  function renderGuilloche(ctx, t, ptr, W, H, dpr, pal) {
+    const lines = W / dpr < 760 ? 14 : 20;
+    const boost = pal.isDark ? 1.38 : 1.0;
+    const stepX = Math.max(14, Math.floor(W / 68));
 
-        const pal = (window.IPV.getWavePalette && window.IPV.getWavePalette()) || {
-          deep: [0.28, 0.025, 0.02],
-          core: [0.84, 0.11, 0.065],
-          bright: [0.99, 0.24, 0.12],
-          rim: [0.98, 0.72, 0.44]
-        };
-        gl.uniform3f(loc.uColDeep, pal.deep[0], pal.deep[1], pal.deep[2]);
-        gl.uniform3f(loc.uColCore, pal.core[0], pal.core[1], pal.core[2]);
-        gl.uniform3f(loc.uColBright, pal.bright[0], pal.bright[1], pal.bright[2]);
-        gl.uniform3f(loc.uColRim, pal.rim[0], pal.rim[1], pal.rim[2]);
+    // Gentle ambient tint on right side
+    const glow = ctx.createRadialGradient(W * 0.72, H * 0.44, 10, W * 0.72, H * 0.44, W * 0.45);
+    glow.addColorStop(0, `rgba(${pal.accent}, ${0.075 * boost})`);
+    glow.addColorStop(1, `rgba(${pal.accent}, 0)`);
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
 
-        // Render 3 intertwined sculptural ribbons back-to-front
-        for (let layer = 2; layer >= 0; layer--) {
-          gl.uniform1f(loc.uLayer, layer);
-          gl.drawElements(gl.TRIANGLES, mesh.indices.length, gl.UNSIGNED_SHORT, 0);
+    const ptrPullY = (ptr.y - 0.5) * 44 * dpr;
+    const ptrX = ptr.x;
+
+    for (let s = 0; s < lines; s++) {
+      const f = s / (lines - 1); // 0..1
+      const centered = f - 0.5;
+      const edgeBell = Math.sin(f * Math.PI);
+
+      ctx.beginPath();
+      for (let x = -stepX; x <= W + stepX; x += stepX) {
+        const nx = x / W;
+        // Diagonal stately sweep rising slightly toward the right KPI panel
+        const baseY = H * (0.64 - nx * 0.24);
+        // Slow harmonic guilloche weave
+        const waveA = Math.sin(nx * 3.2 - t * 0.32 + f * 1.15) * (H * 0.085);
+        const waveB = Math.cos(nx * 5.6 + t * 0.21 - f * 2.1) * (H * 0.032);
+        const spread = centered * (H * 0.34) * (0.55 + 0.45 * Math.cos(nx * 2.5 - t * 0.18));
+
+        // Subtle local pointer lens deflection
+        const dx = nx - ptrX;
+        const lens = Math.exp(-dx * dx * 9.0) * ptrPullY * (0.4 + edgeBell * 0.6);
+
+        const y = baseY + waveA + waveB + spread + lens;
+        if (x === -stepX) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+
+      // Horizontal gradient so left side behind headline stays ultra-quiet
+      const grad = ctx.createLinearGradient(0, 0, W, 0);
+      const isGold = s % 5 === 2;
+      const col = isGold ? pal.gold : (s % 3 === 0 ? pal.ink : pal.accent);
+      const peakA = (isGold ? 0.24 : (s % 3 === 0 ? 0.11 : 0.26)) * (0.35 + 0.65 * edgeBell) * boost;
+
+      grad.addColorStop(0.0,  `rgba(${col}, ${peakA * 0.18})`);
+      grad.addColorStop(0.32, `rgba(${col}, ${peakA * 0.45})`);
+      grad.addColorStop(0.68, `rgba(${col}, ${peakA})`);
+      grad.addColorStop(1.0,  `rgba(${col}, ${peakA * 0.52})`);
+
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = (edgeBell > 0.72 ? 1.25 : 0.85) * dpr;
+      ctx.stroke();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     VARIANT 3: CONSTELLATION — Institutional Network & Travelling Impulses
+     ------------------------------------------------------------------------ */
+  function createNetworkState() {
+    // Deterministic well-composed node layout (normalized 0..1) biased gracefully across Hero
+    const coords = [
+      [0.14, 0.22], [0.26, 0.78], [0.34, 0.44], [0.42, 0.18], [0.45, 0.68],
+      [0.52, 0.36], [0.56, 0.84], [0.60, 0.16], [0.62, 0.54], [0.68, 0.32],
+      [0.72, 0.72], [0.76, 0.18], [0.79, 0.48], [0.84, 0.82], [0.87, 0.28],
+      [0.92, 0.58], [0.94, 0.16], [0.48, 0.52], [0.66, 0.86], [0.38, 0.86],
+      [0.82, 0.62], [0.55, 0.22], [0.74, 0.40], [0.22, 0.52]
+    ];
+    const nodes = coords.map((c, idx) => ({
+      bx: c[0],
+      by: c[1],
+      phaseX: idx * 1.37,
+      phaseY: idx * 2.11,
+      amp: 0.008 + (idx % 4) * 0.0035,
+      major: idx === 5 || idx === 8 || idx === 9 || idx === 12 || idx === 22
+    }));
+
+    const pulses = [
+      { from: 8, to: 12, offset: 0.0, speed: 0.24 },
+      { from: 5, to: 8,  offset: 0.35, speed: 0.21 },
+      { from: 9, to: 14, offset: 0.62, speed: 0.23 },
+      { from: 12, to: 15, offset: 0.18, speed: 0.20 },
+      { from: 8, to: 10, offset: 0.78, speed: 0.22 }
+    ];
+
+    return { nodes, pulses };
+  }
+
+  function renderConstellation(ctx, t, ptr, W, H, dpr, pal, net) {
+    const boost = pal.isDark ? 1.35 : 1.0;
+    const pts = net.nodes.map(n => {
+      const ox = Math.sin(t * 0.32 + n.phaseX) * n.amp * W;
+      const oy = Math.cos(t * 0.28 + n.phaseY) * n.amp * H;
+      const px = n.bx * W + ox + (ptr.x - 0.5) * (n.major ? 18 : 10) * dpr;
+      const py = n.by * H + oy + (ptr.y - 0.5) * (n.major ? 14 : 8) * dpr;
+      return { x: px, y: py, major: n.major, bx: n.bx };
+    });
+
+    const maxDist = Math.min(W, H) * 0.34;
+
+    // Quiet geometric links
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const dx = pts[i].x - pts[j].x;
+        const dy = pts[i].y - pts[j].y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < maxDist) {
+          const proximity = 1 - dist / maxDist;
+          const rightBias = 0.32 + 0.68 * Math.min(1, (pts[i].bx + pts[j].bx) * 0.62);
+          const isKeyEdge = pts[i].major && pts[j].major;
+          const alpha = proximity * rightBias * (isKeyEdge ? 0.26 : 0.13) * boost;
+
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x, pts[i].y);
+          ctx.lineTo(pts[j].x, pts[j].y);
+          ctx.strokeStyle = isKeyEdge
+            ? `rgba(${pal.accent}, ${alpha})`
+            : `rgba(${pal.ink}, ${alpha})`;
+          ctx.lineWidth = (isKeyEdge ? 1.1 : 0.75) * dpr;
+          ctx.stroke();
         }
-      },
-      destroy() {
-        gl.deleteBuffer(vbo);
-        gl.deleteBuffer(ibo);
-        gl.deleteProgram(prog);
       }
-    };
-  }
+    }
 
-  /* Silky 2D Canvas Fallback if WebGL is unavailable */
-  function initCanvas2D(canvas) {
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return null;
+    // Travelling restrained impulses of influence along key links
+    net.pulses.forEach(p => {
+      const a = pts[p.from];
+      const b = pts[p.to];
+      if (!a || !b) return;
+      const prog = (t * p.speed + p.offset) % 1.45;
+      if (prog <= 1.0) {
+        const x = a.x + (b.x - a.x) * prog;
+        const y = a.y + (b.y - a.y) * prog;
+        const fade = Math.sin(prog * Math.PI);
 
-    return {
-      render(time, pointer, scrollNorm, width, height) {
-        ctx.clearRect(0, 0, width, height);
-        const strands = 26;
-        for (let layer = 0; layer < 2; layer++) {
-          const baseY = height * (0.56 + layer * 0.14) + pointer.y * 28;
-          for (let s = 0; s < strands; s++) {
-            const frac = s / (strands - 1);
-            ctx.beginPath();
-            for (let x = 0; x <= width; x += 20) {
-              const nx = x / width;
-              const twist = Math.sin(nx * 4.2 - time * 0.7 + layer * 1.4) * (height * 0.14);
-              const sway = Math.cos(nx * 2.5 + time * 0.45 + layer) * (height * 0.08);
-              const ptr = Math.exp(-Math.pow((nx * 2 - 1) - pointer.x, 2) * 3) * pointer.y * 42;
-              const y = baseY + twist + sway + ptr + (frac - 0.5) * (height * 0.24) * Math.cos(nx * 3.1 + time * 0.35);
-              if (x === 0) ctx.moveTo(x, y);
-              else ctx.lineTo(x, y);
-            }
-            const alpha = (0.16 + 0.38 * Math.sin(frac * Math.PI)) * (layer === 0 ? 1 : 0.65);
-            ctx.strokeStyle = s % 3 === 0 ? `rgba(235, 58, 38, ${alpha})` : `rgba(182, 22, 14, ${alpha})`;
-            ctx.lineWidth = layer === 0 ? 2.2 : 1.5;
-            ctx.stroke();
-          }
+        // Highlight active segment gently
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = `rgba(${pal.accent}, ${fade * 0.32 * boost})`;
+        ctx.lineWidth = 1.3 * dpr;
+        ctx.stroke();
+
+        // Travelling luminous dot
+        ctx.beginPath();
+        ctx.arc(x, y, 2.8 * dpr, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${pal.accent}, ${fade * 0.85 * boost})`;
+        ctx.fill();
+
+        // Soft arrival halo near destination
+        if (prog > 0.78) {
+          const arrival = (prog - 0.78) / 0.22;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, (5 + arrival * 16) * dpr, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${pal.gold}, ${(1 - arrival) * 0.42 * boost})`;
+          ctx.lineWidth = 1.0 * dpr;
+          ctx.stroke();
         }
-      },
-      destroy() {}
-    };
+      }
+    });
+
+    // Nodes (major anchor nodes get subtle double halo)
+    pts.forEach(pt => {
+      const rightBias = 0.35 + 0.65 * pt.bx;
+      if (pt.major) {
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 8.5 * dpr, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${pal.gold}, ${0.28 * rightBias * boost})`;
+        ctx.lineWidth = 0.9 * dpr;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 3.2 * dpr, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${pal.accent}, ${0.65 * rightBias * boost})`;
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 2.0 * dpr, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${pal.ink}, ${0.26 * rightBias * boost})`;
+        ctx.fill();
+      }
+    });
   }
 
   window.IPV.unmountHeroWave = function () {
@@ -297,41 +313,34 @@
     const hero = canvas.closest('.hero');
     if (!hero) return;
 
-    let activeCanvas = canvas;
-    let renderer = initWebGL(activeCanvas);
-    if (renderer) {
-      activeCanvas.setAttribute('data-engine', 'webgl');
-    } else {
-      // Replace canvas node before acquiring 2D context (HTML5 spec locks context type per canvas)
-      const fresh = activeCanvas.cloneNode(false);
-      activeCanvas.parentNode.replaceChild(fresh, activeCanvas);
-      activeCanvas = fresh;
-      renderer = initCanvas2D(activeCanvas);
-      if (!renderer) return;
-      activeCanvas.setAttribute('data-engine', '2d');
-    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    canvas.setAttribute('data-engine', 'impact-2d');
 
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const targetPtr = { x: 0.25, y: 0.0 };
-    const smoothPtr = { x: 0.25, y: 0.0 };
+    const targetPtr = { x: 0.65, y: 0.48 };
+    const smoothPtr = { x: 0.65, y: 0.48 };
+    const netState = createNetworkState();
     let rafId = null;
-    let width = 1;
-    let height = 1;
+    let W = 1;
+    let H = 1;
+    let dpr = 1;
 
     function resize() {
       const rect = hero.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2);
-      width = Math.max(1, Math.floor(rect.width * dpr));
-      height = Math.max(1, Math.floor(rect.height * dpr));
-      activeCanvas.width = width;
-      activeCanvas.height = height;
+      dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2);
+      W = Math.max(1, Math.floor(rect.width * dpr));
+      H = Math.max(1, Math.floor(rect.height * dpr));
+      canvas.width = W;
+      canvas.height = H;
     }
 
     function updatePointer(clientX, clientY) {
       const rect = hero.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      targetPtr.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-      targetPtr.y = -(((clientY - rect.top) / rect.height) * 2 - 1);
+      targetPtr.x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      targetPtr.y = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
     }
 
     const onPointerMove = (e) => updatePointer(e.clientX, e.clientY);
@@ -341,8 +350,8 @@
       }
     };
     const onLeave = () => {
-      targetPtr.x = 0.25;
-      targetPtr.y = 0.0;
+      targetPtr.x = 0.65;
+      targetPtr.y = 0.48;
     };
 
     resize();
@@ -354,12 +363,23 @@
     const start = performance.now();
 
     function frame(now) {
-      const elapsed = reducedMotion ? 1.8 : (now - start) * 0.001;
-      smoothPtr.x += (targetPtr.x - smoothPtr.x) * 0.06;
-      smoothPtr.y += (targetPtr.y - smoothPtr.y) * 0.06;
-      const scrollNorm = Math.min(1.5, window.scrollY / Math.max(window.innerHeight, 500));
+      const elapsed = reducedMotion ? 4.2 : (now - start) * 0.001;
+      smoothPtr.x += (targetPtr.x - smoothPtr.x) * 0.05;
+      smoothPtr.y += (targetPtr.y - smoothPtr.y) * 0.05;
 
-      renderer.render(elapsed, smoothPtr, scrollNorm, width, height);
+      const pal = getPalette();
+      const mode = getMode();
+      canvas.setAttribute('data-anim', mode);
+
+      ctx.clearRect(0, 0, W, H);
+      if (mode === 'guilloche') {
+        renderGuilloche(ctx, elapsed, smoothPtr, W, H, dpr, pal);
+      } else if (mode === 'constellation') {
+        renderConstellation(ctx, elapsed, smoothPtr, W, H, dpr, pal, netState);
+      } else {
+        renderRipple(ctx, elapsed, smoothPtr, W, H, dpr, pal);
+      }
+
       if (!reducedMotion) {
         rafId = requestAnimationFrame(frame);
       }
@@ -373,7 +393,6 @@
       hero.removeEventListener('pointermove', onPointerMove);
       hero.removeEventListener('touchmove', onTouchMove);
       hero.removeEventListener('pointerleave', onLeave);
-      renderer.destroy();
     };
   };
 })();

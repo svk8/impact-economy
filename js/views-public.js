@@ -198,14 +198,11 @@
         <div class="hero__vignette" aria-hidden="true"></div>
         <div class="container hero__grid">
           <div>
-            <div class="eyebrow eyebrow--light">${icon('crest', 15)} ${t('heroEyebrow')}</div>
+            <div class="eyebrow eyebrow--light">${t('heroEyebrow')}</div>
             <h1 class="hero__title">${t('heroTitle')}</h1>
             <p class="hero__lead">${t('heroLead')}</p>
             <div class="hero__actions">
-              <button type="button" class="btn btn--emerald btn--lg" data-action="switch-role" data-role="student">
-                ${icon('grad', 18)} ${t('heroCtaStudent')}
-              </button>
-              <button type="button" class="btn btn--ghost-light btn--lg" data-route="partners">
+              <button type="button" class="btn btn--primary btn--lg" data-route="partners">
                 ${icon('building', 18)} ${t('heroCtaPartner')}
               </button>
               <button type="button" class="btn btn--ghost-light btn--lg" data-route="education">

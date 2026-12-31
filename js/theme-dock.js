@@ -1,13 +1,13 @@
 /* ==========================================================================
-   5 Neumorphism 2.0 Color Schemes + 5 Curated Typography Pairings
+   5 Color Schemes + 5 Curated Typography Pairings + 3 Dignified Hero Animations
    Floating Right-Edge Side Tab Dock with Smooth Slide-Out Drawer
-   Synced with 3D WebGL Hero Wave & RU/EN Portal Language
    ========================================================================== */
 (function () {
   window.IPV = window.IPV || {};
 
   const THEME_STORAGE_KEY = 'ev_portal_theme_v1';
   const TYPO_STORAGE_KEY  = 'ev_portal_typo_v1';
+  const ANIM_STORAGE_KEY  = 'ev_portal_anim_v1';
 
   const THEMES = [
     {
@@ -16,13 +16,7 @@
       name: { ru: 'Алебастр и Кармин', en: 'Alabaster & Crimson' },
       sub:  { ru: 'Светлая · Фирменная', en: 'Light · Signature' },
       swatches: ['#ECE8E1', '#C61D12', '#B0863B'],
-      wave: {
-        deep:   [0.28, 0.025, 0.02],
-        core:   [0.84, 0.11,  0.065],
-        bright: [0.99, 0.24,  0.12],
-        rim:    [0.98, 0.72,  0.44],
-        rgb2d:  ['235, 58, 38', '182, 22, 14']
-      }
+      motion: { accent: '198, 29, 18', gold: '176, 134, 59', ink: '24, 23, 22', isDark: false }
     },
     {
       id: 'obsidian-ruby',
@@ -30,13 +24,7 @@
       name: { ru: 'Обсидиан и Рубин', en: 'Obsidian & Ruby' },
       sub:  { ru: 'Тёмный Неоморфизм', en: 'Dark Neumorphism' },
       swatches: ['#16161A', '#EB3B2E', '#E2B45C'],
-      wave: {
-        deep:   [0.24, 0.02, 0.025],
-        core:   [0.86, 0.12, 0.08],
-        bright: [1.00, 0.28, 0.16],
-        rim:    [0.98, 0.76, 0.46],
-        rgb2d:  ['245, 72, 56', '196, 26, 20']
-      }
+      motion: { accent: '235, 68, 54', gold: '226, 180, 92', ink: '244, 239, 232', isDark: true }
     },
     {
       id: 'ivory-emerald',
@@ -44,13 +32,7 @@
       name: { ru: 'Кость и Изумруд', en: 'Ivory & Emerald' },
       sub:  { ru: 'Светлая · Академия', en: 'Light · Academic' },
       swatches: ['#E9EDE9', '#126B4E', '#A67C2E'],
-      wave: {
-        deep:   [0.03, 0.16, 0.11],
-        core:   [0.08, 0.46, 0.33],
-        bright: [0.16, 0.68, 0.48],
-        rim:    [0.88, 0.80, 0.48],
-        rgb2d:  ['32, 152, 110', '16, 98, 70']
-      }
+      motion: { accent: '18, 107, 78', gold: '166, 124, 46', ink: '20, 29, 25', isDark: false }
     },
     {
       id: 'mist-sapphire',
@@ -58,13 +40,7 @@
       name: { ru: 'Туман и Сапфир', en: 'Mist & Sapphire' },
       sub:  { ru: 'Светлая · Дипломатия', en: 'Light · Diplomatic' },
       swatches: ['#E6EBF2', '#1B4D8E', '#8F6A24'],
-      wave: {
-        deep:   [0.04, 0.10, 0.24],
-        core:   [0.11, 0.31, 0.58],
-        bright: [0.22, 0.48, 0.84],
-        rim:    [0.86, 0.82, 0.64],
-        rgb2d:  ['48, 118, 206', '24, 72, 138']
-      }
+      motion: { accent: '27, 77, 142', gold: '143, 106, 36', ink: '17, 25, 39', isDark: false }
     },
     {
       id: 'graphite-gold',
@@ -72,13 +48,7 @@
       name: { ru: 'Графит и Шампань', en: 'Graphite & Gold' },
       sub:  { ru: 'Тёмный · Премиум', en: 'Dark · Executive' },
       swatches: ['#151820', '#D4A449', '#F5F1E8'],
-      wave: {
-        deep:   [0.22, 0.14, 0.04],
-        core:   [0.72, 0.52, 0.18],
-        bright: [0.95, 0.76, 0.36],
-        rim:    [1.00, 0.94, 0.78],
-        rgb2d:  ['232, 186, 94', '174, 128, 44']
-      }
+      motion: { accent: '212, 164, 73', gold: '234, 197, 120', ink: '245, 241, 232', isDark: true }
     }
   ];
 
@@ -115,9 +85,31 @@
     }
   ];
 
+  const ANIMS = [
+    {
+      id: 'ripple',
+      name: { ru: 'Резонанс влияния', en: 'Impact Resonance' },
+      sub:  { ru: 'Спокойные концентрические орбиты', en: 'Calm concentric orbits' },
+      svg:  `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><circle cx="12" cy="12" r="6.2" opacity="0.8"/><circle cx="12" cy="12" r="10.2" opacity="0.42"/></svg>`
+    },
+    {
+      id: 'guilloche',
+      name: { ru: 'Изолинии (Гильош)', en: 'Engraved Isolines' },
+      sub:  { ru: 'Тонкая гравюрная геометрия поля', en: 'Fine harmonic field lines' },
+      svg:  `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 15c5-4 9-4 20-9"/><path d="M2 19c6-4 10-3 20-8" opacity="0.72"/><path d="M2 11c5-4 10-5 20-6" opacity="0.45"/></svg>`
+    },
+    {
+      id: 'constellation',
+      name: { ru: 'Сеть влияния', en: 'Influence Network' },
+      sub:  { ru: 'Академический граф и импульсы', en: 'Institutional graph & pulses' },
+      svg:  `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 17L12 7L19 13L11 19Z" opacity="0.55"/><circle cx="5" cy="17" r="2" fill="currentColor"/><circle cx="12" cy="7" r="2.2" fill="currentColor"/><circle cx="19" cy="13" r="2" fill="currentColor"/><circle cx="11" cy="19" r="1.7" fill="currentColor"/></svg>`
+    }
+  ];
+
   let currentThemeId = 'alabaster-crimson';
   let currentTypoId  = 'editorial-lora';
-  let activeDockTab  = 'colors'; // 'colors' | 'typo'
+  let currentAnimId  = 'ripple';
+  let activeDockTab  = 'colors'; // 'colors' | 'typo' | 'anim'
   let isOpen = false;
 
   try {
@@ -125,6 +117,8 @@
     if (savedTheme && THEMES.some(t => t.id === savedTheme)) currentThemeId = savedTheme;
     const savedTypo = localStorage.getItem(TYPO_STORAGE_KEY);
     if (savedTypo && TYPOS.some(f => f.id === savedTypo)) currentTypoId = savedTypo;
+    const savedAnim = localStorage.getItem(ANIM_STORAGE_KEY);
+    if (savedAnim && ANIMS.some(a => a.id === savedAnim)) currentAnimId = savedAnim;
   } catch (e) {}
 
   function getActiveTheme() {
@@ -152,11 +146,25 @@
     renderDock();
   }
 
-  window.IPV.getWavePalette = function () {
-    return getActiveTheme().wave;
+  function applyAnim(id, persist = true) {
+    const anim = ANIMS.find(a => a.id === id) || ANIMS[0];
+    currentAnimId = anim.id;
+    document.documentElement.setAttribute('data-hero-anim', anim.id);
+    if (persist) {
+      try { localStorage.setItem(ANIM_STORAGE_KEY, anim.id); } catch (e) {}
+    }
+    renderDock();
+  }
+
+  window.IPV.getMotionPalette = function () {
+    return getActiveTheme().motion;
   };
-  window.IPV.setTheme = applyTheme;
-  window.IPV.setTypo  = applyTypo;
+  window.IPV.getHeroAnim = function () {
+    return currentAnimId;
+  };
+  window.IPV.setTheme    = applyTheme;
+  window.IPV.setTypo     = applyTypo;
+  window.IPV.setHeroAnim = applyAnim;
 
   function renderDock() {
     let dock = document.getElementById('theme-dock');
@@ -164,46 +172,62 @@
       dock = document.createElement('aside');
       dock.id = 'theme-dock';
       dock.className = 'theme-dock';
-      dock.setAttribute('aria-label', 'Выбор цветовой схемы и типографики');
+      dock.setAttribute('aria-label', 'Выбор цветовой схемы, типографики и анимации');
       document.body.appendChild(dock);
     }
 
     const lang = (window.IPV.state && window.IPV.state.lang === 'en') ? 'en' : 'ru';
     const active = getActiveTheme();
 
-    const listHtml = activeDockTab === 'colors'
-      ? THEMES.map(t => `
-          <button type="button" class="theme-option ${t.id === currentThemeId ? 'is-active' : ''}" data-theme-pick="${t.id}">
-            <div class="theme-option__left">
-              <div class="theme-option__swatches" aria-hidden="true">
-                <span class="theme-option__swatch" style="background:${t.swatches[0]}"></span>
-                <span class="theme-option__swatch" style="background:${t.swatches[1]}"></span>
-                <span class="theme-option__swatch" style="background:${t.swatches[2]}"></span>
-              </div>
-              <div>
-                <div class="theme-option__name">${t.name[lang]}</div>
-                <div class="theme-option__sub">${t.sub[lang]}</div>
-              </div>
+    let listHtml = '';
+    if (activeDockTab === 'colors') {
+      listHtml = THEMES.map(t => `
+        <button type="button" class="theme-option ${t.id === currentThemeId ? 'is-active' : ''}" data-theme-pick="${t.id}">
+          <div class="theme-option__left">
+            <div class="theme-option__swatches" aria-hidden="true">
+              <span class="theme-option__swatch" style="background:${t.swatches[0]}"></span>
+              <span class="theme-option__swatch" style="background:${t.swatches[1]}"></span>
+              <span class="theme-option__swatch" style="background:${t.swatches[2]}"></span>
             </div>
-            <span class="theme-option__check" aria-hidden="true">✓</span>
-          </button>
-        `).join('')
-      : TYPOS.map(f => `
-          <button type="button" class="theme-option ${f.id === currentTypoId ? 'is-active' : ''}" data-typo-pick="${f.id}">
-            <div class="theme-option__left">
-              <span class="theme-option__glyph" style="font-family:${f.sampleFont};" aria-hidden="true">Аа</span>
-              <div>
-                <div class="theme-option__name">${f.name[lang]}</div>
-                <div class="theme-option__sub">${f.sub}</div>
-              </div>
+            <div>
+              <div class="theme-option__name">${t.name[lang]}</div>
+              <div class="theme-option__sub">${t.sub[lang]}</div>
             </div>
-            <span class="theme-option__check" aria-hidden="true">✓</span>
-          </button>
-        `).join('');
+          </div>
+          <span class="theme-option__check" aria-hidden="true">✓</span>
+        </button>
+      `).join('');
+    } else if (activeDockTab === 'typo') {
+      listHtml = TYPOS.map(f => `
+        <button type="button" class="theme-option ${f.id === currentTypoId ? 'is-active' : ''}" data-typo-pick="${f.id}">
+          <div class="theme-option__left">
+            <span class="theme-option__glyph" style="font-family:${f.sampleFont};" aria-hidden="true">Аа</span>
+            <div>
+              <div class="theme-option__name">${f.name[lang]}</div>
+              <div class="theme-option__sub">${f.sub}</div>
+            </div>
+          </div>
+          <span class="theme-option__check" aria-hidden="true">✓</span>
+        </button>
+      `).join('');
+    } else {
+      listHtml = ANIMS.map(a => `
+        <button type="button" class="theme-option ${a.id === currentAnimId ? 'is-active' : ''}" data-anim-pick="${a.id}">
+          <div class="theme-option__left">
+            <span class="theme-option__glyph" aria-hidden="true">${a.svg}</span>
+            <div>
+              <div class="theme-option__name">${a.name[lang]}</div>
+              <div class="theme-option__sub">${a.sub[lang]}</div>
+            </div>
+          </div>
+          <span class="theme-option__check" aria-hidden="true">✓</span>
+        </button>
+      `).join('');
+    }
 
     dock.classList.toggle('is-open', isOpen);
     dock.innerHTML = `
-      <button type="button" class="theme-dock__tab" data-theme-toggle aria-expanded="${isOpen ? 'true' : 'false'}" title="${lang === 'ru' ? 'Цветовые схемы и типографика' : 'Color schemes & typography'}">
+      <button type="button" class="theme-dock__tab" data-theme-toggle aria-expanded="${isOpen ? 'true' : 'false'}" title="${lang === 'ru' ? 'Цвета, шрифты и анимация Hero' : 'Colors, fonts & Hero motion'}">
         <span class="theme-dock__dots" aria-hidden="true">
           <span class="theme-dock__dot" style="background:${active.swatches[1]}"></span>
           <span class="theme-dock__dot" style="background:${active.swatches[2]}"></span>
@@ -219,12 +243,15 @@
           <button type="button" class="theme-dock__close" data-theme-close aria-label="${lang === 'ru' ? 'Закрыть' : 'Close'}">×</button>
         </div>
 
-        <div class="theme-dock__seg" role="tablist">
+        <div class="theme-dock__seg theme-dock__seg--3" role="tablist">
           <button type="button" role="tab" aria-selected="${activeDockTab === 'colors'}" class="theme-dock__seg-btn ${activeDockTab === 'colors' ? 'is-active' : ''}" data-dock-tab="colors">
-            ${lang === 'ru' ? 'Цвета (5)' : 'Colors (5)'}
+            ${lang === 'ru' ? 'Цвет' : 'Color'}
           </button>
           <button type="button" role="tab" aria-selected="${activeDockTab === 'typo'}" class="theme-dock__seg-btn ${activeDockTab === 'typo' ? 'is-active' : ''}" data-dock-tab="typo">
-            ${lang === 'ru' ? 'Шрифт (5)' : 'Fonts (5)'}
+            ${lang === 'ru' ? 'Шрифт' : 'Font'}
+          </button>
+          <button type="button" role="tab" aria-selected="${activeDockTab === 'anim'}" class="theme-dock__seg-btn ${activeDockTab === 'anim' ? 'is-active' : ''}" data-dock-tab="anim">
+            ${lang === 'ru' ? 'Фон' : 'Hero'}
           </button>
         </div>
 
@@ -277,6 +304,12 @@
       return;
     }
 
+    const pickAnim = e.target.closest('[data-anim-pick]');
+    if (pickAnim) {
+      applyAnim(pickAnim.getAttribute('data-anim-pick'), true);
+      return;
+    }
+
     if (e.target.closest('[data-action="set-lang"]')) {
       setTimeout(renderDock, 0);
       return;
@@ -295,7 +328,7 @@
     }
   });
 
-  // Apply saved preferences immediately before first paint
   document.documentElement.setAttribute('data-typo', currentTypoId);
+  document.documentElement.setAttribute('data-hero-anim', currentAnimId);
   applyTheme(currentThemeId, false);
 })();
