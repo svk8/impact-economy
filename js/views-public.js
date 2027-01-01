@@ -213,7 +213,7 @@
 
           <div class="hero__panel">
             <div class="hero__panel-title">${t('heroPanelTitle')}</div>
-            <div class="hero-metrics">
+            <div class="hero-metrics" style="margin-bottom: 0;">
               <div class="hero-metric">
                 <div class="hero-metric__val">12+</div>
                 <div class="hero-metric__lbl">${t('metricPrograms')}</div>
@@ -230,13 +230,6 @@
                 <div class="hero-metric__val">28</div>
                 <div class="hero-metric__lbl">${t('metricPartners')}</div>
               </div>
-            </div>
-            <div class="hero-partners-strip">
-              <span class="hero-partners-strip__label">${t('heroPartnersLabel')}</span>
-              <span class="partner-chip partner-chip--gold">${lang === 'ru' ? 'МГИМО' : 'MGIMO'}</span>
-              <span class="partner-chip">${lang === 'ru' ? 'Вузы-партнёры' : 'Partner Universities'}</span>
-              <span class="partner-chip">${lang === 'ru' ? 'Двойной диплом' : 'Double Diploma'}</span>
-              <span class="partner-chip">TimePad</span>
             </div>
           </div>
         </div>

@@ -1069,6 +1069,179 @@ textarea:focus {
   grid-template-columns: repeat(3, 1fr);
 }
 
+.theme-dock__seg--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.theme-dock__seg--4 .theme-dock__seg-btn {
+  padding: 6px 4px;
+  font-size: 11px;
+}
+
+.theme-dock__list--scroll {
+  max-height: 248px;
+  overflow-y: auto;
+  padding: 3px 4px 4px 2px;
+  margin: -2px -4px -2px -2px;
+  scrollbar-width: thin;
+}
+
+.theme-dock__foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--t-divider);
+}
+
+.theme-dock__save {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--t-accent-btn);
+  color: var(--t-accent-fg);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 4px 4px 10px rgba(var(--t-accent-rgb), 0.28), -3px -3px 8px var(--t-shadow-l);
+  transition: transform 150ms var(--ease-out), filter 150ms ease;
+}
+
+.theme-dock__save:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.theme-dock__save.is-saved {
+  background: linear-gradient(145deg, #1E7E57, #145B3E);
+  color: #FFFFFF;
+}
+
+.theme-dock__reset {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--t-bg);
+  color: var(--t-ink-2);
+  border: 1px solid var(--t-rim);
+  box-shadow: var(--neu-out-xs);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.theme-dock__reset:active {
+  box-shadow: var(--neu-in-sm);
+}
+
+/* ======================== 4 ALTERNATIVE HEADER VARIANTS ======================== */
+
+/* Variant 2: Floating Capsule Header */
+[data-header="floating"] .top-ribbon {
+  background: rgba(var(--t-bg-rgb), 0.96);
+  color: var(--t-ink-2);
+  border-bottom: none;
+}
+[data-header="floating"] .top-ribbon__meta {
+  color: var(--t-muted);
+}
+[data-header="floating"] .role-switcher {
+  background: var(--t-bg);
+  border: 1px solid var(--t-rim);
+  box-shadow: var(--neu-in-sm);
+}
+[data-header="floating"] .role-switcher__label {
+  color: var(--t-muted);
+}
+[data-header="floating"] .role-switcher__btn {
+  color: var(--t-ink-2);
+}
+[data-header="floating"] .role-switcher__btn.is-active {
+  background: var(--t-accent);
+  color: var(--t-accent-fg);
+}
+[data-header="floating"] .lang-toggle {
+  border-color: var(--t-divider);
+}
+[data-header="floating"] .lang-toggle__btn {
+  color: var(--t-muted);
+}
+[data-header="floating"] .lang-toggle__btn.is-active {
+  background: var(--t-ink);
+  color: var(--t-bg);
+}
+[data-header="floating"] .site-header {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
+  box-shadow: none;
+  padding: 10px 18px 8px;
+}
+[data-header="floating"] .site-header__inner {
+  height: 66px;
+  padding: 0 18px;
+  border-radius: 22px;
+  background: rgba(var(--t-bg-rgb), 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--t-rim);
+  box-shadow: var(--neu-out);
+}
+
+/* Variant 3: Clean Minimal (No Top Utility Ribbon) */
+[data-header="minimal"] .top-ribbon {
+  display: none;
+}
+[data-header="minimal"] .site-header {
+  border-bottom: 1px solid var(--t-divider);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+[data-header="minimal"] .site-header__inner {
+  height: 78px;
+}
+
+/* Variant 4: Centered Editorial / Academic Two-Tier Masthead */
+[data-header="centered"] .top-ribbon {
+  display: none;
+}
+[data-header="centered"] .site-header__inner {
+  height: auto;
+  flex-direction: column;
+  padding: 14px 24px 10px;
+  gap: 10px;
+  position: relative;
+}
+[data-header="centered"] .brand {
+  justify-content: center;
+}
+[data-header="centered"] .header-actions {
+  position: absolute;
+  right: 24px;
+  top: 16px;
+}
+[data-header="centered"] .main-nav {
+  width: 100%;
+  justify-content: center;
+  padding-top: 9px;
+  border-top: 1px solid var(--t-divider);
+  gap: 8px;
+}
+@media (max-width: 1140px) {
+  [data-header="centered"] .site-header__inner {
+    flex-direction: row;
+    height: var(--header-height);
+    padding: 0 24px;
+  }
+  [data-header="centered"] .header-actions {
+    position: static;
+  }
+  [data-header="floating"] .site-header {
+    padding: 8px 10px;
+  }
+}
+
 .theme-dock__seg-btn {
   padding: 7px 8px;
   border-radius: 10px;
