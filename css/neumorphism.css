@@ -478,8 +478,9 @@ h1, h2, h3, h4,
 /* ======================== HERO — NEU 2.0 + LIVE 3D WEBGL WAVE ======================== */
 .hero {
   background:
-    radial-gradient(circle at 86% 24%, rgba(var(--t-accent-rgb), 0.1) 0%, transparent 48%),
-    radial-gradient(circle at 14% 78%, rgba(var(--t-gold-rgb), 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, var(--t-bg) 0%, transparent 22%),
+    radial-gradient(circle at 86% 38%, rgba(var(--t-accent-rgb), 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 14% 78%, rgba(var(--t-gold-rgb), 0.07) 0%, transparent 45%),
     var(--t-bg);
   color: var(--t-ink);
   padding: 68px 0 64px;
@@ -1139,9 +1140,9 @@ textarea:focus {
 
 /* Variant 2: Floating Capsule Header */
 [data-header="floating"] .top-ribbon {
-  background: rgba(var(--t-bg-rgb), 0.96);
+  background: var(--t-bg);
   color: var(--t-ink-2);
-  border-bottom: none;
+  border-bottom: 1px solid var(--t-divider);
 }
 [data-header="floating"] .top-ribbon__meta {
   color: var(--t-muted);
@@ -1177,17 +1178,27 @@ textarea:focus {
   -webkit-backdrop-filter: none;
   border-bottom: none;
   box-shadow: none;
-  padding: 10px 18px 8px;
+  padding: 14px 18px 0;
+  margin-bottom: -80px;
 }
 [data-header="floating"] .site-header__inner {
   height: 66px;
   padding: 0 18px;
   border-radius: 22px;
-  background: rgba(var(--t-bg-rgb), 0.94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(var(--t-bg-rgb), 0.88);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
   border: 1px solid var(--t-rim);
-  box-shadow: var(--neu-out);
+  box-shadow: 0 12px 28px rgba(24, 20, 16, 0.09), 0 2px 6px rgba(24, 20, 16, 0.05), inset 0 1px 0 var(--t-rim);
+}
+[data-header="floating"][data-theme-mode="dark"] .site-header__inner {
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+[data-header="floating"] .hero {
+  padding-top: 132px;
+}
+[data-header="floating"] .page-banner {
+  padding-top: 118px;
 }
 
 /* Variant 3: Clean Minimal (No Top Utility Ribbon) */
@@ -1453,6 +1464,20 @@ textarea:focus {
 @media (max-width: 768px) {
   .hero {
     padding: 40px 0 44px;
+  }
+  [data-header="floating"] .site-header {
+    padding: 10px 10px 0;
+    margin-bottom: -76px;
+  }
+  [data-header="floating"] .hero {
+    padding-top: 112px;
+  }
+  [data-header="floating"] .page-banner {
+    padding-top: 106px;
+  }
+  [data-header="floating"] .mobile-drawer {
+    margin-top: 8px;
+    border-radius: 18px;
   }
   .hero__vignette {
     background:
