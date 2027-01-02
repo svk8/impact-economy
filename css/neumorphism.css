@@ -735,8 +735,33 @@ h1, h2, h3, h4,
   box-shadow: var(--neu-in);
 }
 
+.org-port {
+  fill: var(--t-bg);
+  stroke: var(--t-muted);
+}
+
+[data-theme-mode="dark"] .org-edge {
+  stroke: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme-mode="dark"] .org-edge--navy.is-active {
+  stroke: rgba(244, 239, 232, 0.72);
+}
+
 .org-node,
-.org-bar {
+.org-node:hover,
+.org-node.is-linked,
+.org-node.is-dimmed,
+.org-node--mgimo,
+.org-node--mgimo:hover,
+.org-node--mgimo.is-linked,
+.org-bar,
+.org-bar:hover,
+.org-bar.is-linked,
+.org-bar.is-dimmed,
+.org-bar--diploma,
+.org-bar--community,
+.org-bar--platform {
   background: var(--t-bg);
   border: 1px solid var(--t-rim);
   border-radius: var(--radius-md);
@@ -745,33 +770,62 @@ h1, h2, h3, h4,
 }
 
 .org-node:hover,
+.org-node--mgimo:hover,
 .org-bar:hover {
+  background: var(--t-bg);
   box-shadow: var(--neu-out);
 }
 
+.org-node.is-linked,
+.org-bar.is-linked {
+  border-color: rgba(var(--t-accent-rgb), 0.42);
+}
+
 .org-node.is-selected,
-.org-bar.is-selected {
+.org-node--mgimo.is-selected,
+.org-bar.is-selected,
+.org-bar--diploma.is-selected,
+.org-bar--community.is-selected,
+.org-bar--platform.is-selected {
   background: var(--t-bg);
-  border-color: rgba(var(--t-accent-rgb), 0.48);
+  border-color: rgba(var(--t-accent-rgb), 0.58);
   box-shadow: var(--neu-in);
 }
 
-.org-node__icon {
+.org-node__icon,
+.org-node--mgimo .org-node__icon,
+.org-bar--diploma .org-node__icon,
+.org-bar--community .org-node__icon,
+.org-bar--platform .org-node__icon {
   background: var(--t-bg);
-  border: none;
+  border: 1px solid var(--t-rim);
   color: var(--t-accent);
   box-shadow: var(--neu-in-sm);
   border-radius: 11px;
+}
+
+.org-node--mgimo .org-node__icon,
+.org-bar--diploma .org-node__icon {
+  color: var(--t-gold);
+}
+
+.org-node.is-selected .org-node__icon,
+.org-node--mgimo.is-selected .org-node__icon {
+  background: var(--t-accent);
+  color: var(--t-accent-fg);
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .org-node__pill {
   background: var(--t-bg);
   color: var(--t-ink-2);
   box-shadow: var(--neu-in-sm);
-  border: none;
+  border: 1px solid var(--t-rim);
 }
 
 .org-node--center,
+.org-node--center:hover,
 .org-node--center.is-selected,
 .org-node--center.is-linked,
 .org-node--center.is-dimmed {
@@ -790,15 +844,23 @@ h1, h2, h3, h4,
   border-color: rgba(var(--t-accent-rgb), 0.72) !important;
 }
 
-.org-node--center .org-node__icon {
+.org-node--center .org-node__icon,
+.org-node--center.is-selected .org-node__icon {
   background: rgba(255, 255, 255, 0.08);
+  color: #F6F2EC;
+  border-color: rgba(255, 255, 255, 0.16);
   box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.45);
 }
 
 .org-node--mgimo,
+.org-node--mgimo.is-linked,
 .org-bar--diploma {
   background: var(--t-bg);
-  border: 1px solid rgba(var(--t-gold-rgb), 0.45);
+  border: 1px solid rgba(var(--t-gold-rgb), 0.48);
+}
+
+.org-bar--community {
+  border-color: rgba(var(--t-accent-rgb), 0.42);
 }
 
 .org-inspector {
@@ -806,6 +868,27 @@ h1, h2, h3, h4,
   border: 1px solid var(--t-rim);
   border-radius: var(--radius-lg);
   box-shadow: var(--neu-in);
+}
+
+/* Dark theme fixes for Tax Calculator result, TimePad banner & PDF Scan paper */
+.calc-result {
+  background: var(--t-bg);
+  border: 1px solid rgba(var(--t-accent-rgb), 0.32);
+  box-shadow: var(--neu-in-sm);
+}
+
+[data-theme-mode="dark"] .timepad-banner {
+  background: rgba(255, 77, 41, 0.14);
+  border-color: rgba(255, 77, 41, 0.38);
+  color: var(--t-ink);
+}
+
+.scan-page h1,
+.scan-page h2,
+.scan-page h3,
+.scan-page h4,
+.scan-page p {
+  color: #1D2430;
 }
 
 .org-inspector__chip {
